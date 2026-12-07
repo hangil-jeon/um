@@ -62,8 +62,8 @@ summary{cursor:pointer;color:var(--mut);font-size:14px}
 .sndMenu .tog.on{background:var(--ink);color:#fff}.sndMenu input{width:100%;accent-color:var(--bg)}
 .sabLine{margin:0;padding:6px 12px;border-radius:10px;background:#ffe3df;color:#b4231a;font-family:var(--j)}
 .art.fog{filter:blur(16px);transition:filter .6s}
-.scrib{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:2px solid transparent;border-radius:12px;pointer-events:none}.scrib.on{pointer-events:auto;cursor:crosshair}
-#scribBtn.on{background:#ff2d55;color:#fff}
+.scrib{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:2px solid transparent;border-radius:12px;pointer-events:none}.scrib.on{pointer-events:auto;cursor:crosshair;touch-action:none}
+#scribBtn{border:2px solid #ff2d55;color:#d0123b;font-weight:700}#scribBtn.on{background:#ff2d55;color:#fff}
 .augBtn.sabo b::after,.augTag.sabo::after{content:"방해";margin-left:6px;padding:1px 7px;border-radius:99px;background:var(--spy);color:#fff;font-size:12px;vertical-align:middle}
 @media(max-width:820px){.title{grid-template-columns:1fr}.logo{width:min(70%,300px)}}
 </style>
@@ -146,7 +146,7 @@ main{max-width:1180px;margin:0 auto;padding:clamp(14px,2.6vw,28px) max(3vw,14px)
 <header id="bar" hidden>
   <span class="brand">드로잉파티</span>
   <span id="phase" class="phase"></span>
-  <span class="barR"><span id="roleWrap" class="roleWrap" hidden><button type="button" id="roleBadge" class="badge" aria-describedby="roleTip"></button><span id="augMini" class="badge augMini" hidden></span><span id="roleTip" class="tip" role="tooltip"></span></span><span id="emoWrap" class="emoWrap" hidden><button type="button" class="chip" data-act="emoMenu">감정표현</button><span id="emoMenu" class="emoMenu" hidden></span></span><button type="button" class="chip" data-act="snd">소리</button><button id="codeBtn" type="button" class="chip" data-act="copy"></button><button id="leaveBtn" type="button" class="chip" data-act="leave" hidden>나가기</button></span>
+  <span class="barR"><span id="roleWrap" class="roleWrap" hidden><button type="button" id="roleBadge" class="badge" aria-describedby="roleTip"></button><span id="augMini" class="badge augMini" hidden></span><span id="teamMini" class="badge teamMini" hidden></span><span id="roleTip" class="tip" role="tooltip"></span></span><span id="emoWrap" class="emoWrap" hidden><button type="button" class="chip" data-act="emoMenu">감정표현</button><span id="emoMenu" class="emoMenu" hidden></span></span><button type="button" class="chip" data-act="snd">소리</button><button id="codeBtn" type="button" class="chip" data-act="copy"></button><button id="leaveBtn" type="button" class="chip" data-act="leave" hidden>나가기</button></span>
 </header>
 
 <style>
@@ -209,6 +209,7 @@ main{max-width:1180px;margin:0 auto;padding:clamp(14px,2.6vw,28px) max(3vw,14px)
 .chat .row{gap:6px}.chat .row input{flex:1;min-width:0;font-size:20px;padding-inline:10px}.chat .row button{padding-inline:12px}
 #chatList li>b,#chatList li>svg{flex-shrink:0;white-space:nowrap}
 .prompt p small{font-family:var(--b);font-size:16px;font-weight:400}
+.undoRow{display:grid;grid-template-columns:1fr 1fr;gap:6px}.undoRow [data-act=clear]{grid-column:span 2}
 .linkTag{padding:4px 12px;border-radius:99px;background:var(--ok);color:#fff;font-family:var(--j);font-size:15px;white-space:nowrap}
 .overlay.soft{background:rgba(12,20,80,.3)}
 .lvCard{width:min(440px,100%);justify-items:center}
@@ -232,6 +233,17 @@ main{max-width:1180px;margin:0 auto;padding:clamp(14px,2.6vw,28px) max(3vw,14px)
 .hintLine{margin:0;padding:6px 12px;border-radius:10px;background:var(--soft)}.hintLine b{font-size:24px}
 .clue{margin:0 0 8px;padding:8px 12px;border-radius:10px;background:var(--hl);font-family:var(--j)}
 .augList{list-style:none;margin:0;padding:0;display:grid;gap:6px}.augList li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.teamMini.t0{background:#ff5a4e;color:#fff}.teamMini.t1{background:#3a6bff;color:#fff}.teamMini::after{display:none}
+.teamCard .win{margin:0 0 8px;font-family:var(--j);font-size:26px}.teams{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.teams li{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:var(--soft)}.teams li.top{background:var(--hl)}.teams li span{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.qAdd{display:flex;flex-wrap:wrap;gap:5px}.qAdd button{min-height:30px;padding:2px 10px;font-size:13px}.qList{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.matchBar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--j)}
+.finale{text-align:center;display:grid;justify-items:center}.finale .stamp{font-size:clamp(32px,4.5vw,48px);width:auto}.podium{width:min(560px,100%);display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:end;gap:10px;margin-top:10px}
+.pod{display:grid;justify-items:center;gap:4px;padding:12px 6px;border-radius:14px;background:var(--soft)}.pod.r1{background:var(--hl);padding-block:18px}.pod .rk{font-family:var(--j);font-size:20px}.pod b{font-size:18px}
+.padWrap.wobble{animation:wob 6s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:translate(0,0)}20%{transform:translate(40px,-18px)}40%{transform:translate(-34px,22px)}60%{transform:translate(26px,30px)}80%{transform:translate(-38px,-14px)}}
+@media(max-width:600px){@keyframes wob{0%,100%{transform:translate(0,0)}25%{transform:translate(14px,-8px)}50%{transform:translate(-12px,10px)}75%{transform:translate(10px,12px)}}}
+.cwRow input{flex:1;min-width:0;font-size:17px}.cwList{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cw{min-height:30px;padding:2px 10px;border-radius:99px;font-size:14px}
 .like{min-height:30px;margin-left:auto;padding:2px 12px;border-radius:99px;font-size:15px}.like.on{background:#ff4b8b;color:#fff}.like.big{margin:0;font-size:17px;padding:6px 16px}
 .bests{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.best{display:grid;gap:6px;justify-items:start}.best .art{max-height:240px}.best p{display:flex;align-items:center;gap:6px;margin:0}
 .saveRow{display:flex;flex-wrap:wrap;gap:8px}.saveRow button{display:inline-flex;align-items:center;gap:6px}
@@ -277,7 +289,9 @@ html{overscroll-behavior:none}
   .stepHead h2{font-size:24px}.timer b{font-size:30px}.strip{margin-bottom:8px}.chipP{font-size:13px}
   .prompt{padding:6px 12px;margin-bottom:8px}.prompt p{font-size:22px}.prompt .big{min-height:40px;padding:6px 16px;font-size:17px}
   .padCard{gap:8px;padding:8px}.padWrap{order:-1}#toolName{display:none}.toolCol .note{font-size:12px;margin:0}
-  .tool{min-height:36px}.sw{min-height:26px}.colorCol .two button,.colorCol>button{min-height:36px;padding-block:4px}
+  .tool{min-height:36px}.sw{min-height:26px}
+  .padCard>.toolCol,.padCard>.colorCol{display:contents}.padWrap{order:-3}.undoRow,[data-act=retry]{order:-2}.tgrid{order:-1}
+  .undoRow{grid-template-columns:repeat(3,1fr)}.undoRow [data-act=clear]{grid-column:auto}.undoRow button,[data-act=retry]{min-height:38px;padding:4px 6px;font-size:15px}
   .chat{height:220px}.card-wide .art{max-height:50vh}
   .lvCard .cand b{font-size:24px}
 }
@@ -378,7 +392,7 @@ const jo = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return 
 const okImg = v => typeof v === 'string' && v.length < 600000 && /^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v);
 const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 1800); };
 
-const PREFIX = 'drawing-party-v6-', PORT = 37373, MAXP = 8, MINP = 3;
+const PREFIX = 'drawing-party-v8-', PORT = 37373, MAXP = 8, MINP = 3;
 const COLORS = ['#ff6b5b', '#ffb02e', '#ffe14a', '#4ad07f', '#3cc5f2', '#a593ff', '#ff8fd0', '#c99063'];
 const PAL = [['#151935', '검정'], ['#5c6178', '진회색'], ['#9aa0b4', '회색'], ['#d7dbe6', '연회색'], ['#ffffff', '하양'], ['#8b5a2b', '갈색'],
   ['#ff4b3a', '빨강'], ['#ff9a1f', '주황'], ['#ffd93a', '노랑'], ['#3ccf6e', '초록'], ['#2ab7ea', '하늘'], ['#2f55ff', '파랑'],
@@ -405,9 +419,10 @@ const TITLE = {write: '첫 문장 쓰기', draw: '그리기', guess: '맞히기'
 const PHASE = {lobby: '대기실', role: '역할 확인', reveal: '앨범 공개', vote: '스파이 투표', deduce: '지령 추리', result: '결과', aug: '증강 선택', pick: '단어 고르기', live: '실시간 맞히기', answer: '정답 공개'};
 const kindOf = (s, mode, N) => s === 0 ? 'write' : mode === 'chain' ? (s === N - 1 ? 'guess' : 'draw') : s % 2 ? 'draw' : 'guess'; // 이어 그리기: 첫 문장 → 계속 덧그리기 → 마지막 사람만 맞히기
 const RULES = {colors2: ['색 2개만', '정해진 색 2개로만 그립니다'], shapes: ['도형만', '펜 없이 도형과 채우기로만 그립니다'], max5: ['다섯 번까지', '펜·도형·채우기를 합쳐 다섯 번까지만 그립니다'],
+  tshape: ['도형 담당', '펜 없이 도형만, 색 세 개'], tdots: ['점 담당', '점만 찍기, 모든 색'], tfree: ['펜 담당', '자유롭게 그리기, 색 한 개'],
   mirror: ['거울 캔버스', '그리는 그림이 좌우로 뒤집혀 보입니다'], dots: ['점으로만', '선 대신 점만 찍을 수 있습니다'], one: ['한붓그리기', '펜을 떼지 않고 한 번에 그립니다']};
 const RULE_COLORS = ['#151935', '#ff4b3a', '#ff9a1f', '#ffd93a', '#3ccf6e', '#2ab7ea', '#2f55ff', '#8b5cf6', '#ff7ac6', '#8b5a2b'];
-const OPTS = [['blind', '블라인드', '내 그림이 안 보임'], ['roulette', '제약 룰렛', '그릴 때마다 랜덤 제약'], ['aug', '증강 선택', '판마다 능력 하나']];
+const OPTS = [['blind', '블라인드', '내 그림이 안 보임'], ['roulette', '제약 룰렛', '그릴 때마다 랜덤 제약'], ['aug', '증강 선택', '판마다 능력 하나'], ['wobble', '흔들리는 캔버스', '그림판이 둥둥 떠다님'], ['teams', '몰래 팀전', '몰래 두 팀, 점수 합산']];
 const AUGS = {time: ['여유 시계', '내가 그리는 단계마다 15초를 더 받습니다.'], hint: ['첫 글자 힌트', '맞히기 단계에서 원래 문장의 단어마다 첫 글자와 글자 수를 봅니다.'],
   double: ['정답 두 배', '맞히기에서 얻는 정답 점수가 두 배가 됩니다.'], vote2: ['두 표', '스파이 투표에서 내 표가 두 표로 셉니다.'],
   cloak: ['투명 망토', '투표에서 나에게 온 표 하나가 사라집니다.'], detect: ['탐정의 감', '투표 때 스파이가 아닌 사람 한 명을 알려 줍니다.'],
@@ -418,9 +433,10 @@ const AUGS = {time: ['여유 시계', '내가 그리는 단계마다 15초를 �
   noundo: ['되돌리기 봉인', '나를 제외한 모두가 그릴 때 지우개·되돌리기·전부 지우기를 쓸 수 없습니다.'], scribble: ['나도 그릴래', '맞히는 동안 남의 그림 위에 빨간 낙서를 세 번 할 수 있습니다.']};
 const SABO = ['eagle', 'fog', 'noundo', 'scribble']; // 방해 증강: 다른 사람에게 걸림
 const AUG_POOL = {one: ['time', 'vote2', 'cloak', 'detect', 'eagle', 'fog', 'noundo'], all: ['time', 'hint', 'double', 'shield', 'mega', 'sniff', 'eagle', 'fog', 'noundo'],
-  stroke: ['time', 'hint', 'double', 'eagle', 'fog'], chain: ['time', 'hint', 'double', 'eagle', 'fog', 'noundo'], live: ['ltime', 'lhint', 'lfast', 'ldouble', 'eagle', 'noundo', 'scribble']};
+  stroke: ['time', 'hint', 'double', 'eagle', 'fog'], chain: ['time', 'hint', 'double', 'eagle', 'fog', 'noundo'], live: ['ltime', 'lhint', 'lfast', 'ldouble', 'eagle', 'noundo', 'scribble'], team: ['ltime', 'lhint', 'lfast', 'ldouble', 'eagle', 'scribble']};
+const TEAM_ROLES = ['tshape', 'tdots', 'tfree'], TCOL = ['빨강팀', '파랑팀']; // 2인 팀 그리기 역할 / 몰래 팀전 이름
 const AUG_MS = 15000;
-const MODES = [['one', '스파이 1명', '투표로 찾기'], ['all', '전원 스파이', '지령 피하기·추리'], ['stroke', '한붓그리기', '한 획으로 그리기'], ['chain', '이어 그리기', '한 그림 같이 그리기'], ['live', '실시간 맞히기', '그리면서 바로 맞히기']];
+const MODES = [['one', '스파이 1명', '투표로 찾기'], ['all', '전원 스파이', '지령 피하기·추리'], ['stroke', '한붓그리기', '한 획으로 그리기'], ['chain', '이어 그리기', '한 그림 같이 그리기'], ['live', '실시간 맞히기', '그리면서 바로 맞히기'], ['team', '2인 팀 그리기', '둘이 같이 그리고 개인전 맞히기']];
 // 실시간 맞히기 제시어 ('|' 뒤는 같은 물건의 다른 이름, 맞힌 걸로 인정)
 const LIVE_WORDS = ['고양이|냥이', '강아지|개|멍멍이', '토끼', '거북이|거북', '기린', '코끼리', '펭귄', '사자', '호랑이', '원숭이', '돼지', '오리', '병아리', '상어', '고래', '문어', '오징어', '꽃게|게', '달팽이', '나비',
   '꿀벌|벌', '거미', '개구리', '개미', '뱀', '악어', '부엉이|올빼미', '공룡', '낙타', '판다|팬더', '여우', '다람쥐', '햄스터', '젖소|소', '얼룩말', '해파리', '불가사리', '박쥐', '앵무새', '독수리',
@@ -442,12 +458,15 @@ let H = null;
 const Net = {links: new Map(), seen: new Map(), seq: 0, peer: null};
 const send = (link, m) => { const f = Net.links.get(link); if (f) try { f(m); } catch (e) { console.warn(e); } };
 const hp = cid => H.players.find(p => p.cid === cid);
+const LVM = () => H.mode === 'live' || H.mode === 'team'; // 한 차례씩 그리고 채팅으로 맞히는 모드
+const isDr = c => !!H.lv?.drawers?.includes(c);
 const live = () => H.order.filter(cid => hp(cid)?.online);
 const addLink = (id, fn) => { Net.links.set(id, fn); Net.seen.set(id, Date.now()); };
-const filler = by => ({by, kind: 'text', v: pick(PROMPTS), auto: true}); // 시간 안에 못 쓴 문장 자리는 랜덤 문구
+const filler = by => ({by, kind: 'text', v: H.mode === 'stroke' ? alts(pick(LIVE_WORDS))[0] : pick(PROMPTS), auto: true}); // 시간 안에 못 쓴 자리는 랜덤 문구 (한붓그리기는 단어)
 
 function hostInit(code) {
-  H = {code, hostCid: S.cid, players: [], phase: 'lobby', preset: 1, mode: 'one', opts: {blind: false, roulette: false, aug: false}, likes: {}, rules: {}, lv: null, aug: {}, augOpts: {}, clues: {}, extra: {}, base: 0, order: [], spy: '', word: '', words: {}, guesses: {}, step: 0, deadline: 0, chains: [], subs: {}, rev: {c: 0, n: 1}, votes: {}, result: null, round: 0};
+  let custom = []; try { custom = JSON.parse(localStorage.getItem('dp-words')) || []; } catch {}
+  H = {code, hostCid: S.cid, custom, seen: new Set(), players: [], phase: 'lobby', preset: 1, mode: 'one', opts: {blind: false, roulette: false, aug: false, wobble: false}, queue: [], match: null, likes: {}, rules: {}, lv: null, aug: {}, augOpts: {}, clues: {}, extra: {}, base: 0, order: [], spy: '', word: '', words: {}, guesses: {}, step: 0, deadline: 0, chains: [], subs: {}, rev: {c: 0, n: 1}, votes: {}, result: null, round: 0};
   setInterval(hostTick, 400);
   setInterval(() => { // 응답 없는 손님은 15초 뒤 끊긴 걸로 처리
     const now = Date.now();
@@ -487,7 +506,7 @@ function hostRecv(link, m) {
   else if (m.t === 'like') hostLike(p, String(m.k || ''));
   else if (m.t === 'scrib') { // 나도 그릴래: 한 차례에 낙서 세 번
     const L = H.lv;
-    if (H.mode === 'live' && H.phase === 'live' && m.turn === L.turn && H.aug[p.cid] === 'scribble' && p.cid !== L.drawer && Array.isArray(m.pts) && m.pts.length && m.pts.length <= 400 && m.pts.every(okPt)
+    if (LVM() && H.phase === 'live' && m.turn === L.turn && H.aug[p.cid] === 'scribble' && !isDr(p.cid) && Array.isArray(m.pts) && m.pts.length && m.pts.length <= 400 && m.pts.every(okPt)
       && L.scrib.filter(x => x.by === p.cid).length < 3) { L.scrib.push({by: p.cid, pts: m.pts.map(q => q.map(Math.round))}); hostSync(); }
   }
   else if (m.t === 'pickw') { if (H.phase === 'pick' && p.cid === H.lv.drawer && m.turn === H.lv.turn) hostLivePick(m.i | 0); }
@@ -510,6 +529,10 @@ function hostHi(link, m) {
     H.players.push(p);
   } else if (p.online && p.link !== link) send(p.link, {t: 'bye', msg: '다른 창에서 같은 자리로 접속했습니다.'});
   p.link = link; p.online = true; p.look = fixLook(m.look);
+  if (H.mode === 'live' && H.lv && ['role', 'aug', ...LIVE_PH].includes(H.phase) && !H.order.includes(p.cid)) { // 실시간 맞히기는 늦게 와도 바로 끼움 (그리는 차례도 맨 뒤에 생김)
+    H.order.push(p.cid); H.lv.row[p.cid] = {guess: 0, draw: 0, link: 0};
+    if (H.phase === 'aug') H.augOpts[p.cid] = shuffle(AUG_POOL.live).slice(0, 3);
+  }
   send(link, {t: 'welcome', cid: p.cid, name: p.name});
   hostPrivate(p); hostSync();
 }
@@ -520,15 +543,16 @@ function hostPrivate(p) { // 그 사람에게만 가는 정보: 역할, 지금 �
   if (inGame) send(p.link, {t: 'role', round: H.round, mode: H.mode, spy: all || p.cid === H.spy, word: all ? alts(H.words[p.cid])[0] : p.cid === H.spy ? alts(H.word)[0] : ''});
   if (inGame && H.phase === 'step') send(p.link, hostTask(p));
   if (inGame && H.augOpts[p.cid]) send(p.link, {t: 'aug', round: H.round, opts: H.augOpts[p.cid], pick: H.aug[p.cid] || ''});
+  if (inGame && H.hidden) send(p.link, {t: 'myteam', round: H.round, team: H.hidden[p.cid]});
   if (inGame && H.clues[p.cid]) send(p.link, {t: 'clue', round: H.round, text: H.clues[p.cid]});
   if (['reveal', 'vote', 'deduce', 'result'].includes(H.phase)) H.chains.forEach((entries, c) => send(p.link, {t: 'alb', round: H.round, c, entries}));
-  if (H.mode === 'live' && H.lv && H.phase === 'result') send(p.link, {t: 'rep', round: H.round, reps: H.lv.rep});
-  if (H.mode === 'live' && H.lv && LIVE_PH.includes(H.phase)) { // 그리는 사람: 후보·제시어 / 모두: 지금까지 그린 획 전체
+  if (LVM() && H.lv && H.phase === 'result') send(p.link, {t: 'rep', round: H.round, reps: H.lv.rep});
+  if (LVM() && H.lv && LIVE_PH.includes(H.phase)) { // 그리는 사람: 후보·제시어 / 모두: 지금까지 그린 획 전체
     const L = H.lv;
-    if (p.cid === L.drawer) send(p.link, {t: 'cands', round: H.round, turn: L.turn, cands: L.cands.map(w => alts(w)[0]), link: L.link ? alts(L.link)[0] : '', prev: L.prev, rule: L.rule});
-    if (p.cid === L.drawer && L.word) send(p.link, {t: 'word', round: H.round, turn: L.turn, word: alts(L.word)[0]});
+    if (isDr(p.cid)) send(p.link, {t: 'cands', round: H.round, turn: L.turn, cands: L.cands.map(w => alts(w)[0]), link: L.link ? alts(L.link)[0] : '', prev: L.prev, rule: L.roles?.[p.cid] || L.rule});
+    if (isDr(p.cid) && L.word) send(p.link, {t: 'word', round: H.round, turn: L.turn, word: alts(L.word)[0]});
     if (H.phase !== 'pick') send(p.link, {t: 'ops', round: H.round, turn: L.turn, ops: L.ops, full: true});
-    if (H.phase === 'live' && H.aug[p.cid] === 'lhint' && p.cid !== L.drawer) send(p.link, {t: 'lhint', round: H.round, turn: L.turn, hint: hintOf(L.word, 2)});
+    if (H.phase === 'live' && H.aug[p.cid] === 'lhint' && !isDr(p.cid)) send(p.link, {t: 'lhint', round: H.round, turn: L.turn, hint: hintOf(L.word, 2)});
   }
 }
 function hostTask(p) { // 앨범 c의 s단계는 order[(c+s)%N]이 맡아서, 모두가 모든 앨범을 한 번씩 거친다
@@ -543,19 +567,32 @@ function hostStart() {
   if (!H || !['lobby', 'result'].includes(H.phase)) return;
   const ps = H.players.filter(p => p.online);
   if (ps.length < MINP) return toast(`${MINP}명 이상 모여야 시작할 수 있습니다.`);
+  if ((H.match ? H.queue.includes('team') : H.mode === 'team') && ps.length < 4) return toast('2인 팀 그리기는 4명 이상 모여야 할 수 있습니다.');
   H.players = H.players.filter(p => p.online || p.score);
+  if (H.phase === 'lobby' || !H.match || H.match.i >= H.match.list.length - 1) // 대기실에서 시작하거나 경기가 끝났으면 새 경기
+    H.match = H.queue.length ? {list: [...H.queue], i: 0, base: Object.fromEntries(H.players.map(p => [p.cid, p.score]))} : null;
+  else H.match.i++;
+  if (H.match) H.mode = H.match.list[H.match.i];
   H.order = shuffle(ps.map(p => p.cid));
-  if (['stroke', 'chain', 'live'].includes(H.mode)) { H.spy = ''; H.words = {}; }
-  else if (H.mode === 'all') { const pool = shuffle(WORDS); H.words = {}; H.order.forEach((c, i) => H.words[c] = pool[i]); H.spy = ''; }
-  else { H.spy = pick(H.order); let w; do w = pick(WORDS); while (w === H.word); H.word = w; }
+  if (['stroke', 'chain', 'live', 'team'].includes(H.mode)) { H.spy = ''; H.words = {}; }
+  else if (H.mode === 'all') { const pool = mix(WORDS); pool.slice(0, H.order.length).forEach(w => H.seen.add(w)); H.words = {}; H.order.forEach((c, i) => H.words[c] = pool[i]); H.spy = ''; }
+  else if (H.mode === 'one') { H.spy = pick(H.order); H.word = mix(WORDS).find(w => w !== H.word); H.seen.add(H.word); } // 스파이 단어는 스파이 모드에서만 뽑음
+  if (H.mode === 'team') { const o = H.order, n = o.length; H.tm = []; for (let k = 0; k < n;) { const z = n - k === 3 ? 3 : 2; H.tm.push(o.slice(k, k + z)); k += z; } } else H.tm = null; // 두 명씩 (홀수면 마지막 팀 세 명)
+  H.hidden = null;
+  if (H.opts.teams && H.mode !== 'team') { // 몰래 팀전: 연속 게임이면 같은 팀 유지, 새로 온 사람은 적은 쪽으로
+    const keep = H.match?.teams || {}, t = {}, cnt = [0, 0];
+    for (const c of H.order) if (c in keep) { t[c] = keep[c]; cnt[keep[c]]++; }
+    for (const c of shuffle(H.order.filter(c => !(c in t)))) { const k = cnt[0] <= cnt[1] ? 0 : 1; t[c] = k; cnt[k]++; }
+    H.hidden = t; if (H.match) H.match.teams = {...keep, ...t};
+  }
   H.aug = {}; H.augOpts = {}; H.clues = {}; H.extra = {}; H.likes = {};
-  H.lv = H.mode === 'live' ? {turn: -1, last: '', used: new Set(), turns: [], rep: [], row: Object.fromEntries(H.order.map(c => [c, {guess: 0, draw: 0, link: 0}]))} : null;
+  H.lv = LVM() ? {turn: -1, seq: H.tm ? [...H.tm.keys(), ...H.tm.keys()] : null, last: '', used: new Set(), turns: [], rep: [], row: Object.fromEntries(H.order.map(c => [c, {guess: 0, draw: 0, link: 0}]))} : null;
   H.guesses = {};
-  H.chains = H.order.map(() => []); H.subs = {}; H.votes = {}; H.result = null; H.rev = {c: 0, n: 1}; H.step = 0; H.round++;
+  const gw = mix(LIVE_WORDS); if (H.mode === 'stroke') gw.slice(0, H.order.length).forEach(w => H.seen.add(w)); H.chains = H.order.map((c, i) => H.mode === 'stroke' ? [{by: c, kind: 'text', v: alts(gw[i])[0], all: gw[i], given: true}] : []); H.subs = {}; H.votes = {}; H.result = null; H.rev = {c: 0, n: 1}; H.step = 0; H.round++; // 한붓그리기는 랜덤 제시어로 시작
   H.phase = 'role'; H.deadline = Date.now() + 6500;
   H.players.forEach(hostPrivate); hostSync();
 }
-const hostGo = () => H.mode === 'live' ? hostLiveTurn(0) : hostBeginStep(0);
+const hostGo = () => LVM() ? hostLiveTurn(0) : hostBeginStep(H.mode === 'stroke' ? 1 : 0); // 한붓그리기는 문장 쓰기 없이 바로 그리기
 function hostAugStart() { // 증강: 각자 세 개 중 하나를 고름
   H.phase = 'aug'; H.deadline = Date.now() + AUG_MS;
   for (const c of H.order) H.augOpts[c] = shuffle(AUG_POOL[H.mode]).slice(0, 3);
@@ -592,7 +629,7 @@ function hostSub(p, m) {
   if (H.phase !== 'step' || m.step !== H.step) return;
   const N = H.order.length, i = H.order.indexOf(p.cid);
   if (i < 0) return;
-  const draw = kindOf(H.step, H.mode, N) === 'draw', txt = draw ? '' : String(m.v || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  const draw = kindOf(H.step, H.mode, N) === 'draw', txt = draw ? '' : String(m.v || '').replace(/\s+/g, ' ').trim().slice(0, 60).split(H.mode === 'stroke' ? ' ' : '\n')[0]; // 한붓그리기는 첫 단어만
   const c = (i - H.step + N) % N;
   H.chains[c][H.step] = draw ? (okImg(m.v) ? {by: p.cid, kind: 'img', v: m.v, rule: H.rules[p.cid]?.k || null} : noImg(c, p.cid)) : txt ? {by: p.cid, kind: 'text', v: txt} : filler(p.cid);
   H.subs[p.cid] = true;
@@ -607,15 +644,15 @@ function hostCheck() {
   if (H.phase === 'step' && live().every(c => H.subs[c])) hostEndStep();
   else if (H.phase === 'vote' && live().every(c => H.votes[c])) hostResult();
   else if (H.phase === 'deduce' && live().every(c => H.guesses[c])) hostResultAll();
-  else if (H.phase === 'live' && live().every(c => c === H.lv.drawer || H.lv.guessed[c])) hostLiveReveal();
+  else if (H.phase === 'live' && live().every(c => isDr(c) || H.lv.guessed[c])) hostLiveReveal();
   else if (H.phase === 'aug' && live().every(c => H.aug[c])) hostAugEnd();
 }
 function hostTick() {
   const now = Date.now();
   if (H.phase === 'role' && now >= H.deadline) H.opts.aug ? hostAugStart() : hostGo();
   else if (H.phase === 'aug' && now >= H.deadline) hostAugEnd();
-  else if (H.mode === 'live' && LIVE_PH.includes(H.phase)) {
-    const L = H.lv, d = hp(L.drawer), gone = !d?.online && now - (d?.offAt || 0) > 8000; // 새로고침은 기다려 주고, 오래 나가 있으면 넘김
+  else if (LVM() && LIVE_PH.includes(H.phase)) {
+    const L = H.lv, gone = L.drawers.every(c => { const d = hp(c); return !d?.online && now - (d?.offAt || 0) > 8000; }); // 새로고침은 기다려 주고, 오래 나가 있으면 넘김
     if (H.phase === 'answer') { if (now >= H.deadline) hostLiveTurn(L.turn + 1); }
     else if (H.phase === 'pick') { if (gone) hostLiveTurn(L.turn + 1); else if (now >= H.deadline) hostLivePick(-1); }
     else if (gone || now >= H.deadline) hostLiveReveal();
@@ -643,14 +680,14 @@ function hostRevealNext() {
   hostSync();
 }
 function likeBy(k) { // 좋아요 대상 그림을 그린 사람 (릴레이: '앨범:단계', 실시간: 'L차례')
-  if (k[0] === 'L') return H.lv?.turns.find(t => 'L' + t.turn === k)?.drawer;
+  if (k[0] === 'L') return H.lv?.turns.find(t => 'L' + t.turn === k)?.drawers;
   const [c, st] = k.split(':').map(Number), e = H.chains[c]?.[st];
-  return e && e.kind === 'img' && e.v && !e.skip ? e.by : null;
+  return e && e.kind === 'img' && e.v && !e.skip ? [e.by] : null;
 }
 function hostLike(p, k) {
-  const ok = H.mode === 'live' ? H.phase === 'answer' && k === 'L' + H.lv.turn : ['reveal', 'vote', 'deduce'].includes(H.phase) && /^\d+:\d+$/.test(k);
+  const ok = LVM() ? H.phase === 'answer' && k === 'L' + H.lv.turn : ['reveal', 'vote', 'deduce'].includes(H.phase) && /^\d+:\d+$/.test(k);
   const by = ok && likeBy(k);
-  if (!by || by === p.cid || !H.order.includes(p.cid)) return;
+  if (!by || by.includes(p.cid) || !H.order.includes(p.cid)) return;
   const a = H.likes[k] ||= [], i = a.indexOf(p.cid);
   i < 0 ? a.push(p.cid) : a.splice(i, 1);
   hostSync();
@@ -658,8 +695,8 @@ function hostLike(p, k) {
 function hostBest(delta) { // 좋아요를 가장 많이 받은 그림(공동 포함, 최대 3개)을 그린 사람에게 +2
   const max = Math.max(0, ...Object.values(H.likes).map(a => a.length));
   if (!max) return null;
-  const best = Object.entries(H.likes).filter(([, a]) => a.length === max).slice(0, 3).map(([k]) => ({k, by: likeBy(k), n: max})).filter(b => b.by);
-  for (const b of best) delta[b.by] = (delta[b.by] || 0) + 2;
+  const best = Object.entries(H.likes).filter(([, a]) => a.length === max).slice(0, 3).map(([k]) => ({k, bys: likeBy(k), n: max})).filter(b => b.bys).map(b => ({...b, by: b.bys[0]}));
+  for (const b of best) for (const c of b.bys) delta[c] = (delta[c] || 0) + 2;
   return best;
 }
 function hostResult() {
@@ -693,7 +730,7 @@ function accScore(row) { // 정답·그림 점수 (전원 스파이·한붓그�
   for (const ch of H.chains) for (let s = 2; s < N; s += 2) { // 맞히기 칸: 두 칸 앞 문장이 그 그림의 원래 문장
     const src = ch[s - 2], img = ch[s - 1], g = ch[s];
     if (!src || !img || !g || g.auto || !row[g.by]) continue;
-    const m = Math.min(3, matchN(src.v, g.v));
+    const m = H.mode === 'stroke' ? +liveHit(g.v, src.all || src.v) : Math.min(3, matchN(src.v, g.v)); // 한붓그리기는 단어 하나: 맞히면 1점 (다른 이름도 인정)
     row[g.by].acc += m * (H.aug[g.by] === 'double' ? 2 : 1);
     if (m && img.v && row[img.by]) row[img.by].draw += 1;
   }
@@ -747,29 +784,33 @@ const ENDS = [...JOSA, '이다', '이야', '인듯', '임', '다', '야', '요']
 const liveHit = (g, w) => { const t = norm(g), tk = toks(g); return alts(w).some(a => { const n = norm(a); return n.length > 1 ? t.includes(n) && t.length - n.length <= 2 : tk.some(x => x === n || (x[0] === n && ENDS.includes(x.slice(1)))); }); }; // 한 글자 정답은 '달이다'처럼 조사·어미만 붙은 것까지
 const hides = (g, w) => alts(w).some(a => { const n = norm(a); return n.length > 1 ? norm(g).includes(n) : toks(g).some(t => t.includes(n)); }); // 정답이 섞인 오답은 글자를 가림 (한 글자 정답은 넉넉하게)
 const hintOf = (w, n) => { const a = alts(w)[0]; return n > 1 && a.length > 1 ? a[0] + '○'.repeat(a.length - 1) : '○'.repeat(a.length); }; // 한 글자 단어는 첫 글자를 보여 주지 않음
+const turnDr = i => H.lv.seq ? H.tm[H.lv.seq[i]] : [H.order[i]]; // 이 차례에 그리는 사람들
 function hostLiveTurn(i) {
-  const L = H.lv, N = H.order.length;
-  while (i < N && !hp(H.order[i])?.online) i++;
+  const L = H.lv, N = L.seq ? L.seq.length : H.order.length;
+  while (i < N && !turnDr(i).some(c => hp(c)?.online)) i++;
   if (i >= N) return hostLiveEnd();
-  const pool = LIVE_WORDS.filter(w => !L.used.has(w)), end = L.last.slice(-1);
+  const drawers = turnDr(i), on = drawers.filter(c => hp(c)?.online);
+  const pool = [...new Set([...H.custom, ...LIVE_WORDS])].filter(w => !L.used.has(w)), end = L.last.slice(-1);
   const link = end ? shuffle(pool.filter(w => alts(w)[0][0] === end))[0] : null; // 앞 정답의 끝 글자로 시작하는 단어가 있으면 후보에 하나 넣음
-  const cands = [...(link ? [link] : []), ...shuffle(pool.filter(w => w !== link))].slice(0, 3);
-  Object.assign(L, {turn: i, drawer: H.order[i], cands, link: link || '', prev: L.last, word: '', isLink: false, ops: [], npts: 0, guessed: {}, gain: {}, chat: [], cn: 0, hint: 0, gAt: {}, rule: null, scrib: []});
+  const cw = shuffle(pool.filter(w => w !== link && H.custom.includes(w) && !H.seen.has(w)))[0]; // 안 나온 우리끼리 제시어가 있으면 후보에 하나
+  const cands = [...new Set([link, cw, ...shuffle(pool.filter(w => !H.custom.includes(w) || !H.seen.has(w)))].filter(Boolean))].slice(0, 3);
+  Object.assign(L, {turn: i, drawer: on[0], drawers, roles: null, cands, link: link || '', prev: L.last, word: '', isLink: false, ops: [], npts: 0, guessed: {}, gain: {}, chat: [], cn: 0, hint: 0, gAt: {}, rule: null, scrib: []});
   H.rules = {};
-  if (H.opts.roulette) { const k = pick(Object.keys(RULES)); L.rule = k === 'colors2' ? {k, colors: shuffle(RULE_COLORS).slice(0, 2)} : {k}; }
+  if (H.opts.roulette && !L.seq) { const k = pick(Object.keys(RULES).filter(k => !TEAM_ROLES.includes(k))); L.rule = k === 'colors2' ? {k, colors: shuffle(RULE_COLORS).slice(0, 2)} : {k}; }
+  if (L.seq) { const rs = shuffle(TEAM_ROLES); L.roles = Object.fromEntries(drawers.map((c, k) => { const t = rs[k % 3]; return [c, {k: t, colors: t === 'tshape' ? shuffle(RULE_COLORS).slice(0, 3) : t === 'tfree' ? [pick(RULE_COLORS)] : null}]; })); } // 팀원마다 다른 도구
   H.phase = 'pick'; H.deadline = Date.now() + LIVE_PICK;
   H.players.forEach(hostPrivate); hostSync();
 }
 function hostLivePick(i) {
   const L = H.lv; if (H.phase !== 'pick') return;
-  L.word = L.cands[i] || pick(L.cands); L.isLink = L.word === L.link; L.used.add(L.word);
-  H.phase = 'live'; L.start = Date.now(); H.deadline = L.start + PRESETS[H.preset].d * 1000 + (H.aug[L.drawer] === 'ltime' ? 20000 : 0);
+  L.word = L.cands[i] || pick(L.cands); L.isLink = L.word === L.link; L.used.add(L.word); H.seen.add(L.word);
+  H.phase = 'live'; L.start = Date.now(); H.deadline = L.start + PRESETS[H.preset].d * 1000 + (L.drawers.some(c => H.aug[c] === 'ltime') ? 20000 : 0);
   H.players.forEach(hostPrivate); hostSync();
 }
 function hostOps(p, m) { // 그리는 사람의 획을 모두에게 전달하고, 늦게 들어온 사람을 위해 기록
   const L = H.lv;
-  if (H.mode !== 'live' || H.phase !== 'live' || m.turn !== L.turn || p.cid !== L.drawer || !Array.isArray(m.ops)) return;
-  const ops = m.ops.slice(0, 300).filter(o => o && typeof o === 'object' && typeof o.a === 'string');
+  if (!LVM() || H.phase !== 'live' || m.turn !== L.turn || !isDr(p.cid) || !Array.isArray(m.ops)) return;
+  const ops = m.ops.slice(0, 300).filter(o => o && typeof o === 'object' && typeof o.a === 'string').map(o => L.seq ? {...o, by: p.cid} : o); // 팀 그림은 누가 그은 획인지 표시
   const n = ops.reduce((a, o) => a + (Array.isArray(o.p) ? o.p.length : 1), 0);
   if (L.npts + n > 150000) return; // 지나치게 긴 그림은 더 받지 않음
   L.npts += n; L.ops.push(...ops);
@@ -777,7 +818,7 @@ function hostOps(p, m) { // 그리는 사람의 획을 모두에게 전달하고
 }
 function hostGuess(p, m) {
   const L = H.lv, now = Date.now();
-  if (H.mode !== 'live' || H.phase !== 'live' || m.turn !== L.turn || !H.order.includes(p.cid) || p.cid === L.drawer || L.guessed[p.cid] || now - (L.gAt[p.cid] || 0) < 600) return;
+  if (!LVM() || H.phase !== 'live' || m.turn !== L.turn || !H.order.includes(p.cid) || isDr(p.cid) || L.guessed[p.cid] || now - (L.gAt[p.cid] || 0) < 600) return;
   const text = String(m.text || '').replace(/\s+/g, ' ').trim().slice(0, 12);
   if (!text) return;
   L.gAt[p.cid] = now; L.cn++;
@@ -786,8 +827,8 @@ function hostGuess(p, m) {
     L.guessed[p.cid] = rank;
     const au = H.aug[p.cid], pts = rank === 1 ? 3 : rank === 2 ? 2 : 1;
     add(p.cid, 'guess', pts * (au === 'ldouble' ? 2 : 1) + (rank === 1 && au === 'lfast' ? 2 : 0));
-    if (rank <= 3) add(L.drawer, 'draw', 1); // 그린 사람: 맞힌 사람 한 명마다 1점, 최대 3점
-    if (L.isLink) { add(p.cid, 'link', 1); if (rank === 1) add(L.drawer, 'link', 1); }
+    if (rank <= 3) for (const c of L.drawers) add(c, 'draw', 1); // 그린 사람(팀원 모두): 맞힌 사람 한 명마다 1점, 최대 3점
+    if (L.isLink) { add(p.cid, 'link', 1); if (rank === 1) for (const c of L.drawers) add(c, 'link', 1); }
     L.chat.push({by: p.cid, ok: rank});
   } else L.chat.push({by: p.cid, text: hides(text, L.word) ? '' : text});
   if (L.chat.length > 40) L.chat.shift();
@@ -795,7 +836,7 @@ function hostGuess(p, m) {
 }
 function hostLiveReveal() {
   const L = H.lv; if (H.phase !== 'live') return;
-  L.turns.push({turn: L.turn, drawer: L.drawer, word: alts(L.word)[0], link: L.isLink, rule: L.rule?.k || null, got: Object.keys(L.guessed).sort((a, b) => L.guessed[a] - L.guessed[b])});
+  L.turns.push({turn: L.turn, drawer: L.drawer, drawers: L.drawers, word: alts(L.word)[0], link: L.isLink, rule: L.rule?.k || null, got: Object.keys(L.guessed).sort((a, b) => L.guessed[a] - L.guessed[b])});
   (L.rep ||= []).push({turn: L.turn, ops: L.ops});
   L.last = alts(L.word)[0];
   H.phase = 'answer'; H.deadline = Date.now() + LIVE_ANS; hostSync();
@@ -805,19 +846,23 @@ function hostLiveEnd() {
   for (const c of H.order) delta[c] = L.row[c].guess + L.row[c].draw + L.row[c].link;
   const best = hostBest(delta);
   for (const p of H.players) p.score += delta[p.cid] || 0;
-  H.result = {mode: 'live', row: L.row, delta, turns: L.turns, best};
+  H.result = {mode: H.mode, row: L.row, delta, turns: L.turns, best, tm: H.tm};
   H.phase = 'result'; H.players.forEach(hostPrivate); hostSync(); // 다시 보기용 획 기록도 보냄
+}
+function mix(base) { // 우리끼리 제시어: 아직 안 나온 것 먼저, 그다음 기본 단어, 이미 나온 것은 맨 뒤
+  const fresh = H.custom.filter(w => !H.seen.has(w));
+  return [...shuffle(fresh), ...shuffle(base.filter(w => !H.custom.includes(w))), ...shuffle(H.custom.filter(w => H.seen.has(w)))];
 }
 function hostLobby() {
   if (!H || H.phase !== 'result') return;
-  H.phase = 'lobby'; H.order = []; H.players = H.players.filter(p => p.online || p.score); hostSync();
+  H.phase = 'lobby'; H.order = []; H.match = null; H.players = H.players.filter(p => p.online || p.score); hostSync();
 }
 function hostSync() {
   if (!H) return;
-  const likes = H.likes, L = H.lv, lv = H.mode === 'live' && L && LIVE_PH.includes(H.phase) ? {turn: L.turn, n: H.order.length, drawer: L.drawer, rule: L.rule?.k || null, link: H.phase !== 'pick' && L.isLink ? L.prev : '',
+  const likes = H.likes, L = H.lv, lv = LVM() && L && LIVE_PH.includes(H.phase) ? {turn: L.turn, n: L.seq ? L.seq.length : H.order.length, drawer: L.drawer, drawers: L.drawers, roles: L.roles && Object.fromEntries(Object.entries(L.roles).map(([c, x]) => [c, x.k])), rule: L.rule?.k || null, link: H.phase !== 'pick' && L.isLink ? L.prev : '',
     hint: H.phase === 'live' && L.hint ? hintOf(L.word, L.hint) : '', scrib: L.scrib, chat: L.chat, cn: L.cn, guessed: L.guessed, word: H.phase === 'answer' ? alts(L.word)[0] : '', gain: H.phase === 'answer' ? L.gain : null,
     pts: Object.fromEntries(H.order.map(c => [c, L.row[c].guess + L.row[c].draw + L.row[c].link]))} : null;
-  const m = {t: 'state', code: H.code, phase: H.phase, preset: H.preset, mode: H.mode, opts: H.opts, lv, likes, round: H.round, step: H.step, total: H.order.length, sab: H.phase === 'aug' ? null : Object.values(H.aug).reduce((n, a) => (SABO.includes(a) && (n[a] = (n[a] || 0) + 1), n), {}), remain: Math.max(0, (H.phase === 'step' ? H.base : H.deadline) - Date.now()), extra: H.phase === 'step' ? H.extra : null, host: H.hostCid, order: H.order, rev: H.rev,
+  const m = {t: 'state', tm: H.tm, hidden: H.phase === 'result' ? H.hidden : null, queue: H.queue, match: H.match, cwN: H.custom.length, code: H.code, phase: H.phase, preset: H.preset, mode: H.mode, opts: H.opts, lv, likes, round: H.round, step: H.step, total: H.order.length, sab: H.phase === 'aug' ? null : Object.values(H.aug).reduce((n, a) => (SABO.includes(a) && (n[a] = (n[a] || 0) + 1), n), {}), remain: Math.max(0, (H.phase === 'step' ? H.base : H.deadline) - Date.now()), extra: H.phase === 'step' ? H.extra : null, host: H.hostCid, order: H.order, rev: H.rev,
     players: H.players.map(p => ({cid: p.cid, name: p.name, color: p.color, look: p.look, online: !!p.online, score: p.score, done: !!H.subs[p.cid], voted: !!H.votes[p.cid], guessed: !!H.guesses[p.cid], augd: !!H.aug[p.cid]})),
     result: H.phase === 'result' ? {...H.result, augs: Object.keys(H.aug).length ? H.aug : null} : null};
   for (const p of H.players) if (p.online) send(p.link, m);
@@ -903,73 +948,35 @@ function joinRelay(ip) {
   });
 }
 
-/* ========== 배경음악·효과음: 파일 없이 코드로 합성 ========== */
+/* ========== 배경음악(bgm 폴더 파일)·효과음(코드로 합성) ========== */
 const BGM = {on: true, vol: 1, fxOn: true, fxVol: 1, ctx: null, out: null, fx: null, noise: null, timer: 0, i: 0, t: 0, loop: 0, hot: false};
 try { BGM.on = localStorage.getItem('nakseo-bgm') !== '0'; BGM.fxOn = localStorage.getItem('dp-sfx') !== '0'; BGM.vol = +(localStorage.getItem('dp-bgmvol') ?? 100) / 100; BGM.fxVol = +(localStorage.getItem('dp-sfxvol') ?? 100) / 100; } catch {}
-const hz = m => 440 * 2 ** ((m - 69) / 12);
-const BPM = 124, STEP = 60 / BPM / 4, STEPS = 128; // 16분음표 한 칸, 8마디 = 128칸
-const ROOTS = [40, 40, 36, 36, 45, 45, 47, 47]; // Em Em C C Am Am B B (B에서 긴장 → Em으로 돌아옴)
-const ARP = [[64, 67, 71, 76], [64, 67, 71, 76], [64, 67, 72, 76], [64, 67, 72, 76], [64, 69, 72, 76], [64, 69, 72, 76], [63, 66, 71, 75], [63, 66, 71, 75]];
-const ARP_ORDER = [0, 1, 2, 3, 2, 1, 2, 3];
-function envGain(t, peak, dur, att = 0.008) {
-  const g = BGM.ctx.createGain();
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + att); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  g.connect(BGM.out); return g;
-}
-function tone(f, t, dur, type, vol, cut, att) {
-  const c = BGM.ctx, o = c.createOscillator(), g = envGain(t, vol, dur, att);
-  o.type = type; o.frequency.value = f;
-  if (cut) { const lp = c.createBiquadFilter(); lp.frequency.value = cut; o.connect(lp).connect(g); } else o.connect(g);
-  o.start(t); o.stop(t + dur + 0.05);
-}
-function noise(t, type, freq, vol, dur) {
-  const c = BGM.ctx, src = c.createBufferSource(), f = c.createBiquadFilter();
-  src.buffer = BGM.noise; f.type = type; f.frequency.value = freq;
-  src.connect(f).connect(envGain(t, vol, dur)); src.start(t); src.stop(t + dur + 0.02);
-}
-function kick(t) {
-  const o = BGM.ctx.createOscillator();
-  o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
-  o.connect(envGain(t, 0.5, 0.16)); o.start(t); o.stop(t + 0.18);
-}
-function bgmStep(i, t) {
-  const bar = i >> 4, e = i & 15, r = ROOTS[bar], ch = ARP[bar], dense = BGM.hot || BGM.loop % 2;
-  if (e === 0 || e === 8 || (e === 14 && bar % 2)) kick(t);
-  if (e === 4 || e === 12) noise(t, 'bandpass', 1800, 0.14, 0.12);
-  if (bar === 7 && e >= 8) noise(t, 'bandpass', 2000, 0.03 + (e - 8) * 0.012, 0.06); // 마지막 마디 스네어 롤로 긴장을 끌어올림
-  noise(t, 'highpass', 8000, e % 2 ? 0.015 : e % 4 ? 0.035 : 0.05, 0.03);
-  if (e % 2 === 0) tone(hz(e % 8 === 4 ? r + 12 : r), t, STEP * 1.8, 'sawtooth', 0.16, 600); // 8분음표로 쿵쿵 미는 베이스
-  if (e === 0 && bar % 2 === 0) for (const m of ch.slice(0, 3)) tone(hz(m - 12), t, STEP * 32, 'triangle', 0.035, 0, 0.25);
-  if (dense || e % 2 === 0) tone(hz(ch[ARP_ORDER[dense ? e % 8 : e >> 1]]), t, STEP * 0.8, 'square', 0.028, 2600); // 막판엔 16분음표로 촘촘하게
-}
-function bgmPump() {
-  while (BGM.t < BGM.ctx.currentTime + 0.3) {
-    bgmStep(BGM.i, BGM.t);
-    BGM.t += STEP;
-    BGM.i = (BGM.i + 1) % STEPS; if (!BGM.i) BGM.loop++;
-  }
+const TRACKS = [1, 2, 3, 4, 5].map(n => `bgm/bgm${n}.mp3`); // 곡마다 소리 크기를 미리 같은 수준(-16 LUFS)으로 맞춰 둔 파일
+const MUSIC_VOL = 0.45; // 효과음보다 한 발 뒤로
+function bgmNext() { // 다섯 곡을 섞어서 돌림 (같은 곡이 연달아 나오지 않게)
+  if (!BGM.q?.length) BGM.q = shuffle(TRACKS.map((_, k) => k).filter(k => k !== BGM.cur));
+  BGM.cur = BGM.q.shift(); BGM.el.src = TRACKS[BGM.cur]; BGM.el.playbackRate = BGM.hot ? 1.1 : 1;
+  BGM.el.play().catch(() => {});
 }
 function audioInit() {
   if (BGM.ctx) return BGM.ctx.resume();
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-  const c = BGM.ctx = new AC(), lp = c.createBiquadFilter();
-  BGM.out = c.createGain(); BGM.out.gain.value = 0.6 * BGM.vol; lp.frequency.value = 6000;
-  BGM.out.connect(lp).connect(c.destination);
+  const c = BGM.ctx = new AC();
   BGM.fx = c.createGain(); BGM.fx.gain.value = BGM.fxVol; BGM.fx.connect(c.destination); // 효과음은 음악과 따로 크기 조절
-  BGM.noise = c.createBuffer(1, Math.floor(c.sampleRate / 2), c.sampleRate);
-  const d = BGM.noise.getChannelData(0); for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1;
 }
 function bgmPlay() {
   audioInit(); // 음악을 꺼도 효과음은 나야 해서 오디오는 항상 준비
-  if (!BGM.on || !BGM.ctx || BGM.timer) return;
-  BGM.t = BGM.ctx.currentTime + 0.1; BGM.timer = setInterval(bgmPump, 60);
+  if (!BGM.on) return;
+  if (!BGM.el) { BGM.el = new Audio(); BGM.el.volume = MUSIC_VOL * BGM.vol; BGM.el.addEventListener('ended', bgmNext); BGM.el.addEventListener('error', () => setTimeout(bgmNext, 1000)); }
+  BGM.timer = 1;
+  if (BGM.el.src && BGM.el.paused) BGM.el.play().catch(() => {}); else if (!BGM.el.src) bgmNext();
 }
-function bgmStop() { clearInterval(BGM.timer); BGM.timer = 0; }
+function bgmStop() { BGM.timer = 0; BGM.el?.pause(); }
 function bgmUI() {
   for (const [c, on] of [['.bgmBtn', BGM.on], ['.sfxBtn', BGM.fxOn]]) $$(c).forEach(b => { b.textContent = on ? '켜짐' : '꺼짐'; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   const bv = $('#bgmVol'), fv = $('#sfxVol');
   if (bv) { bv.value = Math.round(BGM.vol * 100); fv.value = Math.round(BGM.fxVol * 100); }
-  if (BGM.out) BGM.out.gain.value = 0.6 * BGM.vol;
+  if (BGM.el) BGM.el.volume = Math.min(1, MUSIC_VOL * BGM.vol);
   if (BGM.fx) BGM.fx.gain.value = BGM.fxVol;
 }
 function sfx(kind) { // 10초 남음: 띵동 / 마지막 5초: 틱
@@ -1052,6 +1059,7 @@ function clientRecv(m) {
     case 'clue': S.clue = m; break;
     case 'lhint': S.lhint = m; break;
     case 'rep': S.rep = m; break;
+    case 'myteam': S.myteam = m; break;
     case 'word': S.word = m; break;
     case 'ops': lvRecv(m); return;
     case 'alb': if (m.round !== S.round) { S.round = m.round; S.album = []; } S.album[m.c] = m.entries; break;
@@ -1116,7 +1124,7 @@ function render() {
   if (LIVE_PH.includes(scr)) scr = 'live';
   else if (['role', 'step', 'aug'].includes(scr) && !st.order.includes(S.cid)) scr = 'watch';
   const taskOk = !!S.task && S.task.round === st.round && S.task.step === st.step;
-  const lvOk = scr === 'live' && (st.lv.drawer !== S.cid || (S.cands?.round === st.round && S.cands.turn === st.lv.turn)); // 그리는 사람은 후보·제약을 받은 뒤에 화면을 만듦
+  const lvOk = scr === 'live' && (!st.lv.drawers.includes(S.cid) || (S.cands?.round === st.round && S.cands.turn === st.lv.turn)); // 그리는 사람은 후보·제약을 받은 뒤에 화면을 만듦
   const key = [scr, st.round, scr === 'step' ? st.step + (taskOk ? '' : '?') : scr === 'live' ? st.lv.turn + (lvOk ? '' : '?') : '', scr === 'reveal' ? st.rev.c : '', scr === 'role' && S.role?.round === st.round, scr === 'lobby' ? st.mode : ''].join('|');
   keepAwake();
   if (key !== S.key) {
@@ -1146,23 +1154,28 @@ function showEmo(by, i) {
   setTimeout(() => el.classList.add('out'), 2600); setTimeout(() => el.remove(), 3100);
   sfx('pop');
 }
+const stepNo = st => st.mode === 'stroke' ? [st.step, st.total - 1] : [st.step + 1, st.total]; // 한붓그리기는 쓰기 단계가 없으니 하나 빼서 보여 줌
 function updateBar(st) {
-  $('#phase').textContent = st.phase === 'step' ? `${TITLE[kindOf(st.step, st.mode, st.total)]} · ${st.step + 1}/${st.total}` : st.lv ? `${PHASE[st.phase]} · ${st.lv.turn + 1}/${st.lv.n}` : PHASE[st.phase];
+  $('#phase').textContent = st.phase === 'step' ? `${TITLE[kindOf(st.step, st.mode, st.total)]} · ${stepNo(st).join('/')}` : st.lv ? `${st.mode === 'team' && st.phase === 'live' ? '팀 그리기' : PHASE[st.phase]} · ${st.lv.turn + 1}/${st.lv.n}` : PHASE[st.phase];
   $('#codeBtn').textContent = st.code === 'IP' ? 'IP 방' : `방 코드 ${st.code}`;
   const r = S.role, rb = $('#roleBadge');
   const on = !!r && r.round === st.round && st.phase !== 'lobby' && st.order.includes(S.cid);
   $('#roleWrap').hidden = !on;
+  const tmi = $('#teamMini'), mt = S.myteam?.round === st.round && st.phase !== 'lobby' ? S.myteam.team : null;
+  tmi.hidden = !on || mt == null; if (mt != null) { tmi.textContent = TCOL[mt]; tmi.className = 'badge teamMini t' + mt; tmi.title = '몰래 팀전: 누가 같은 팀인지는 결과 때 공개됩니다'; }
   const ak = S.aug?.round === st.round ? S.aug.pick : '', am = $('#augMini');
   am.hidden = !on || !ak; am.textContent = ak ? AUGS[ak][0] : '';
   if (!on || rb.dataset.k === r.round + r.mode + r.spy + ak) return;
   rb.dataset.k = r.round + r.mode + r.spy + ak; // 판이나 증강이 바뀔 때만 다시 씀
-  rb.className = 'badge' + (r.spy ? ' spy' : ''); rb.textContent = r.mode === 'live' ? '실시간 맞히기' : r.mode === 'stroke' ? '한붓그리기' : r.mode === 'chain' ? '이어 그리기' : r.spy ? `스파이 · ${r.word}` : '시민';
-  $('#roleTip').innerHTML = r.mode === 'live'
+  rb.className = 'badge' + (r.spy ? ' spy' : ''); rb.textContent = r.mode === 'team' ? '2인 팀 그리기' : r.mode === 'live' ? '실시간 맞히기' : r.mode === 'stroke' ? '한붓그리기' : r.mode === 'chain' ? '이어 그리기' : r.spy ? `스파이 · ${r.word}` : '시민';
+  $('#roleTip').innerHTML = r.mode === 'team'
+    ? '<b>2인 팀 그리기</b>두 명이 한 팀이 되어 같은 그림판에 동시에 그립니다. 팀원마다 도구가 다릅니다(도형 담당·점 담당·펜 담당). 다른 사람들은 각자 채팅으로 맞히며, 먼저 맞힐수록 3·2·1점, 그린 팀원은 맞힌 사람 한 명마다 각자 1점(최대 3점)을 얻습니다. 결과에서 팀원 점수를 합쳐 팀 순위도 봅니다.'
+    : r.mode === 'live'
     ? '<b>실시간 맞히기</b>한 명씩 돌아가며 그리고, 나머지는 그림을 보며 채팅으로 정답을 입력합니다. 먼저 맞힐수록 3점·2점·1점을 얻고, 그린 사람은 맞힌 사람 한 명마다 1점(최대 3점)을 얻습니다. 끝말 이음 단어를 맞히면 맞힌 사람과 그린 사람 모두 1점을 더 얻습니다.'
     : r.mode === 'chain'
     ? '<b>이어 그리기</b>제시문을 보면서 앞사람 그림 위에 내 부분을 덧그립니다. 마지막 사람은 완성된 그림만 보고 제목을 맞힙니다. 제시문의 단어를 맞히면 맞힌 사람은 단어당 1점(최대 3점), 함께 그린 사람은 모두 1점을 얻습니다.'
     : r.mode === 'stroke'
-    ? '<b>한붓그리기</b>펜을 떼지 않고 한 번에 이어서 그립니다. 펜을 떼면 그림이 끝나고, 다시 그리기로 처음부터 그릴 수 있습니다. 맞히기에서 원래 문장의 단어를 맞히면 단어당 1점(최대 3점), 그 그림을 그린 사람도 1점을 얻습니다.'
+    ? '<b>한붓그리기</b>펜을 떼지 않고 한 번에 이어서 그립니다. 펜을 떼면 그림이 끝나고, 다시 그리기로 처음부터 그릴 수 있습니다. 앨범마다 랜덤 제시어(단어)로 시작하며, 맞히기에서 그 그림이 보고 그린 단어를 맞히면 1점, 그 그림을 그린 사람도 1점을 얻습니다.'
     : r.mode === 'all'
     ? `<b>전원 스파이 · 지령 <mark>${esc(r.word)}</mark></b>지령을 그림이나 문장에 몰래 끼워 넣습니다. 남이 내 지령을 문장에 쓰면 그 앨범마다 2점, 내가 남의 지령을 쓰면 1점을 잃습니다. 맞히기에서 원래 문장의 단어를 맞히면 단어당 1점(최대 3점)입니다. 마지막에 서로의 지령을 추리합니다.`
     : r.spy
@@ -1185,7 +1198,11 @@ function buildLobby(st) {
   stage.innerHTML = `<section class="lobby">
   <div class="paper codeCard">${code}</div>
   <div class="paper listCard"><h2>요원 명단 <small id="cnt" class="mut small"></small></h2><ul id="plist" class="plist"></ul><button type="button" style="margin-top:10px" data-act="lookOpen">내 캐릭터 꾸미기</button></div>
-  <div class="paper rules"><h2>작전 규칙</h2><ol>${st.mode === 'live' ? `
+  <div class="paper rules"><h2>작전 규칙</h2><ol>${st.mode === 'team' ? `
+    <li>두 명씩 팀이 됩니다(홀수면 한 팀은 세 명). 팀마다 두 번씩 그리는 차례가 옵니다.</li>
+    <li>차례가 된 팀은 <b>같은 그림판에 동시에</b> 그립니다. 팀원마다 도구가 다릅니다: <b>도형 담당</b>(도형만, 색 세 개) · <b>점 담당</b>(점만, 모든 색) · <b>펜 담당</b>(펜, 색 한 개). 되돌리기는 없습니다.</li>
+    <li>다른 사람들은 <b>각자</b> 채팅으로 맞힙니다. 먼저 맞힐수록 3점, 2점, 1점이고, 그린 팀원은 맞힌 사람 한 명마다 각자 1점(최대 3점)을 얻습니다.</li>
+    <li>결과에서 개인 순위와 함께, 팀원 점수를 합친 <b>팀 순위</b>를 봅니다. 4명 이상일 때 할 수 있습니다.</li>` : st.mode === 'live' ? `
     <li>한 명씩 돌아가며 <b>그리는 사람</b>이 됩니다. 그리는 사람은 단어 세 개 중 하나를 고릅니다.</li>
     <li>나머지는 그림이 그려지는 모습을 실시간으로 보며 <b>채팅</b>으로 정답을 입력합니다. 틀린 답은 모두에게 보이고, 정답은 가려집니다.</li>
     <li>먼저 맞힐수록 <b>3점, 2점, 1점</b>을 얻습니다. 그린 사람은 맞힌 사람 한 명마다 <b>1점</b>(최대 3점)을 얻습니다.</li>
@@ -1196,10 +1213,10 @@ function buildLobby(st) {
     <li>마지막 사람은 제시문 없이 완성된 그림만 보고 <b>제목</b>을 맞힙니다.</li>
     <li>마지막 사람이 제시문의 단어를 맞히면 단어당 <b>1점</b>(최대 3점), 함께 그린 사람은 모두 <b>1점</b>을 얻습니다.</li>
     <li>스파이는 없습니다. 앨범을 넘기며 그림이 완성되는 과정을 봅니다.</li>` : st.mode === 'stroke' ? `
-    <li>각자 엉뚱한 <b>첫 문장</b>을 하나 씁니다.</li>
-    <li>옆 사람의 문장은 <b>그림</b>으로, 그 그림은 다시 <b>문장</b>으로 바꾸며 앨범이 한 바퀴 돌 때까지 이어갑니다.</li>
+    <li>앨범마다 랜덤 <b>제시어</b>(단어 하나)가 주어집니다. 문장은 쓰지 않습니다.</li>
+    <li>제시어는 <b>그림</b>으로, 그 그림은 다시 <b>단어</b>로 바꾸며 앨범이 한 바퀴 돌 때까지 이어갑니다.</li>
     <li>그림은 펜을 떼지 않고 <b>한 번에 이어서</b> 그립니다. 펜을 떼는 순간 그림이 끝나며, 마음에 들지 않으면 처음부터 다시 그릴 수 있습니다.</li>
-    <li>맞히기에서 그 그림이 보고 그린 원래 문장의 단어를 맞히면 단어당 <b>1점</b>(최대 3점), 그 그림을 그린 사람도 <b>1점</b>을 얻습니다.</li>
+    <li>맞히기에서 그 그림이 보고 그린 단어를 맞히면 <b>1점</b>, 그 그림을 그린 사람도 <b>1점</b>을 얻습니다.</li>
     <li>스파이는 없습니다. 앨범을 함께 넘겨본 뒤 점수를 확인합니다.</li>` : st.mode === 'all' ? `
     <li>모두가 <b>스파이</b>입니다. 각자 다른 비밀 <b>지령</b>(단어)을 받습니다.</li>
     <li>첫 문장 → 그림 → 맞히기로 앨범이 한 바퀴 돌 때까지 이어가며, 자기 지령을 그림이나 문장에 몰래 끼워 넣습니다.</li>
@@ -1215,8 +1232,12 @@ function buildLobby(st) {
   <div class="paper ctl"><h2>작전 설정</h2>
     <p class="lbl2">모드</p>
     <div class="seg" id="modeSeg">${MODES.map(([m, n, d]) => `<button type="button" data-act="mode" data-m="${m}"${host ? '' : ' disabled'}>${n}<small>${d}</small></button>`).join('')}</div>
+    <p class="lbl2">연속 게임 <span class="small">(판 순서를 정하면 그대로 이어서 하고, 점수를 합산합니다)</span></p>
+    ${host ? `<div class="qAdd">${MODES.map(([m, n]) => `<button type="button" data-act="qAdd" data-m="${m}">+ ${n}</button>`).join('')}</div>` : ''}<div id="qList" class="qList"></div>
     <p class="lbl2">옵션 <span class="small">(어느 모드에나 켤 수 있습니다)</span></p>
     <div class="seg" id="optSeg">${OPTS.map(([o, n, d]) => `<button type="button" data-act="opt" data-o="${o}" aria-pressed="false"${host ? '' : ' disabled'}>${n}<small>${d}</small></button>`).join('')}</div>
+    <p class="lbl2">우리끼리 제시어 <span class="small">${host ? '(방장에게만 보이고, 기본 단어보다 먼저 나옵니다)' : ''}</span></p>
+    ${host ? '<div class="row cwRow"><input id="cwIn" type="text" maxlength="40" placeholder="단어 입력 후 Enter (쉼표로 여러 개)" autocomplete="off"><button type="button" data-act="cwAdd">추가</button></div><div id="cwList" class="cwList"></div>' : '<p id="cwCount" class="mut small" style="margin:0"></p>'}
     <p class="lbl2">시간</p>
     <div class="seg" id="seg">${PRESETS.map((p, i) => `<button type="button" data-act="preset" data-p="${i}"${host ? '' : ' disabled'}>${p.n}<small>그리기 ${p.d}초</small></button>`).join('')}</div>
     ${host ? '<button type="button" class="pri big wide" data-act="start" id="startBtn">게임 시작</button><p id="hint" class="mut small"></p>' : '<p class="mut">방장이 시작하기를 기다리는 중입니다…</p>'}
@@ -1228,20 +1249,39 @@ function updateLobby(st) {
   $('#plist').innerHTML = st.players.map(p => `<li class="${p.online ? '' : 'off'}">${face(p.cid, 40)}<b>${esc(p.name)}</b>${p.cid === st.host ? '<i>방장</i>' : ''}${p.cid === S.cid ? '<i class="me">나</i>' : ''}<span class="sc">${p.score}점</span></li>`).join('');
   $$('#seg button').forEach(b => b.classList.toggle('on', +b.dataset.p === st.preset));
   $$('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === st.mode));
-  $$('#optSeg button').forEach(b => { const on = !!st.opts?.[b.dataset.o]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (b.dataset.o === 'roulette' && st.host === S.cid) b.disabled = st.mode === 'stroke'; });
-  const ol = OPTS.filter(([o]) => st.opts?.[o] && !(o === 'roulette' && st.mode === 'stroke')).map(o => o[1]);
+  $$('#optSeg button').forEach(b => { const on = !!st.opts?.[b.dataset.o]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (st.host === S.cid && b.dataset.o === 'roulette') b.disabled = st.mode === 'stroke' || st.mode === 'team'; if (st.host === S.cid && b.dataset.o === 'teams') b.disabled = st.mode === 'team'; });
+  const ol = OPTS.filter(([o]) => st.opts?.[o] && !(o === 'roulette' && ['stroke', 'team'].includes(st.mode)) && !(o === 'teams' && st.mode === 'team')).map(o => o[1]);
   $('#optLine').textContent = ol.length ? `켜진 옵션: ${ol.join(' · ')}` : '';
+  const cl = $('#cwList'), cc = $('#cwCount');
+  if (cl && H) { const html = H.custom.map((w, i) => `<button type="button" class="cw" data-act="cwDel" data-i="${i}" title="지우기">${esc(w)} ×</button>`).join('') || '<span class="mut small">아직 없습니다. 친구들만 아는 단어를 넣어 보세요.</span>'; if (cl.dataset.h !== html) { cl.dataset.h = html; cl.innerHTML = html; } }
+  if (cc) cc.textContent = st.cwN ? `방장이 넣은 단어 ${st.cwN}개가 섞여 나옵니다.` : '방장이 넣은 단어가 없습니다.';
+  const ql = $('#qList'), qh = (st.queue || []).map((m, i) => host2(st) ? `<button type="button" class="cw" data-act="qDel" data-i="${i}" title="빼기">${i + 1}. ${MODES.find(x => x[0] === m)[1]} ×</button>` : `<span class="cw">${i + 1}. ${MODES.find(x => x[0] === m)[1]}</span>`).join('') || '<span class="mut small">정하지 않으면 위에서 고른 모드로 한 판씩 합니다.</span>';
+  if (ql.dataset.h !== qh) { ql.dataset.h = qh; ql.innerHTML = qh; }
   const sb = $('#startBtn');
+  if (sb) sb.textContent = st.queue?.length ? `연속 게임 시작 (${st.queue.length}판)` : '게임 시작';
   if (sb) { sb.disabled = on < MINP; $('#hint').textContent = on < MINP ? `${MINP}명 이상 모이면 시작할 수 있습니다. (4명 이상 추천)` : on < 4 ? '3명도 가능하지만 4명 이상일 때 더 재미있습니다.' : ''; }
 }
+const host2 = st => st.host === S.cid;
+const matchPts = (st, p) => p.score - (st.match?.base?.[p.cid] || 0); // 연속 게임 중이면 이번 경기 점수만
+function matchHead(st) { // 결과 화면: 경기 진행 상황, 마지막 판이면 최종 순위
+  const m = st.match; if (!m) return '';
+  const last = m.i >= m.list.length - 1, nx = !last && MODES.find(x => x[0] === m.list[m.i + 1])[1];
+  if (!last) return `<div class="paper span2 matchBar"><b>연속 게임 ${m.i + 1} / ${m.list.length}판</b><span class="mut">다음 판: ${nx}</span></div>`;
+  const ps = st.players.filter(p => st.order.includes(p.cid) || matchPts(st, p)).sort((a, b) => matchPts(st, b) - matchPts(st, a));
+  const top = ps.slice(0, 3), rank = p => 1 + ps.filter(q => matchPts(st, q) > matchPts(st, p)).length;
+  return `<div class="paper span2 finale"><div class="stamp">최종 순위</div><p class="mut">${m.list.length}판 합산</p><div class="podium">${[top[1], top[0], top[2]].map(p => p ? `<div class="pod r${rank(p)}"><span class="rk">${rank(p)}위</span>${face(p.cid, rank(p) === 1 ? 84 : 60)}<b>${esc(p.name)}</b><span>${matchPts(st, p)}점</span></div>` : '<div></div>').join('')}</div></div>`;
+}
+const nextBtn = st => { const m = st.match; return !m ? '다음 판' : m.i >= m.list.length - 1 ? '같은 순서로 새 경기' : `다음 판 · ${MODES.find(x => x[0] === m.list[m.i + 1])[1]}`; };
 function buildRole(st) {
   const r = S.role?.round === st.round ? S.role : null;
-  stage.innerHTML = `<section class="center-screen"><div class="paper roleCard">${!r ? '<p class="big">역할을 받는 중입니다…</p>' : r.mode === 'live'
+  stage.innerHTML = `<section class="center-screen"><div class="paper roleCard">${!r ? '<p class="big">역할을 받는 중입니다…</p>' : r.mode === 'team'
+    ? `<div class="stamp blue">2인 팀 그리기</div><p class="big">팀원과 같은 그림판에 동시에 그립니다</p><p class="mut">${(st.tm || []).map((t, k) => `${k + 1}팀: ${t.map(c => esc(nm(c))).join(' · ')}`).join(' / ')}</p><p class="mut">팀원마다 도구가 다르니 나눠서 그려야 합니다. 맞히기는 각자 개인전입니다.</p>`
+    : r.mode === 'live'
     ? `<div class="stamp blue">실시간 맞히기</div><p class="big">한 명이 그리고 나머지는 채팅으로 맞힙니다</p><p class="mut">그리는 순서: ${st.order.map(c => esc(nm(c))).join(' → ')}</p><p class="mut">먼저 맞힐수록 점수가 높고, 그린 사람도 맞힌 사람 수만큼 점수를 얻습니다.</p>`
     : r.mode === 'chain'
     ? '<div class="stamp blue">이어 그리기</div><p class="big">한 그림을 다 같이 완성합니다</p><p class="mut">제시문을 보면서 앞사람 그림 위에 내 부분을 덧그립니다. 마지막 사람이 제목을 맞히면 함께 그린 사람 모두 점수를 얻습니다.</p>'
     : r.mode === 'stroke'
-    ? '<div class="stamp blue">한붓그리기</div><p class="big">펜을 떼지 않고 한 번에 그립니다</p><p class="mut">펜을 떼는 순간 그림이 끝나며, 마음에 들지 않으면 처음부터 다시 그릴 수 있습니다. 맞히기에서 원래 문장의 단어를 맞히면 점수를 얻습니다.</p>'
+    ? '<div class="stamp blue">한붓그리기</div><p class="big">펜을 떼지 않고 한 번에 그립니다</p><p class="mut">펜을 떼는 순간 그림이 끝나며, 마음에 들지 않으면 처음부터 다시 그릴 수 있습니다. 문장 대신 랜덤 제시어(단어)로 시작하고, 맞히기도 단어 하나로 적습니다.</p>'
     : r.mode === 'all'
     ? `<div class="stamp">전원 스파이</div><p class="big">내 지령</p><div class="secret hand">${esc(r.word)}</div><p class="mut">지령을 그림이나 문장에 몰래 끼워 넣습니다. 다른 사람이 내 지령을 문장에 쓰면 점수를 얻고, 내가 남의 지령을 쓰면 점수를 잃습니다. 맞히기에서는 원래 문장의 단어를 맞혀야 점수를 얻습니다.</p>`
     : r.spy
@@ -1275,12 +1315,12 @@ function buildStep(st, ok) {
   const ext = st.extra?.[S.cid] || 0;
   S.span = PRESETS[st.preset][KEY[t.kind]] * 1000 + ext;
   const title = st.mode === 'chain' && t.kind === 'draw' ? (t.base ? '이어 그리기' : '그리기 시작') : st.mode === 'chain' && t.kind === 'guess' ? '제목 맞히기' : TITLE[t.kind];
-  const head = `<div class="stepHead"><div><p class="kicker">${st.step + 1} / ${st.total} 단계${ext ? ` · 여유 시계 +${ext / 1000}초` : ''}</p><h2>${title}</h2></div><div class="timer"><b id="tsec"></b><i id="tbar"></i></div></div><div id="strip" class="strip"></div>`;
+  const head = `<div class="stepHead"><div><p class="kicker">${stepNo(st).join(' / ')} 단계${ext ? ` · 여유 시계 +${ext / 1000}초` : ''}</p><h2>${title}</h2></div><div class="timer"><b id="tsec"></b><i id="tbar"></i></div></div><div id="strip" class="strip"></div>`;
   const eagle = sabHit(st, 'eagle') ? '<p class="sabLine">독수리 타법에 걸렸습니다: 1초에 한 글자씩만 입력됩니다</p>' : '', fog = t.kind === 'guess' && sabHit(st, 'fog');
   let body;
   if (t.kind === 'write') body = `<div class="paper card-narrow"><p class="mut">엉뚱할수록 다음 사람이 괴로워합니다. 예: 우주에서 라면 끓이는 아저씨</p>${eagle}<div class="row"><input id="txt" type="text" class="hand" maxlength="40"${eagle ? ' data-eagle="40"' : ''} placeholder="첫 문장 입력" autocomplete="off">${eagle ? '' : '<button type="button" data-act="rnd">랜덤</button>'}</div><button type="button" class="pri big" data-act="done">완료</button></div>`;
-  else if (t.kind === 'draw') body = `<div class="paper prompt"><span class="mut">제시문${t.auto ? ' (앞사람 시간 초과로 랜덤 문구)' : ''}${t.base ? ' · 앞사람 그림에 이어서 그립니다' : ''}</span><p class="hand">${esc(t.input || '')}</p>${t.rule ? `<span class="ruleTag">제약 · ${RULES[t.rule.k][0]}</span>` : ''}<button type="button" class="pri big" data-act="done">완료</button></div>${padHTML(cfg)}`;
-  else body = `<div class="paper card-wide"><span class="mut">${st.mode === 'chain' ? '다 같이 완성한 그림입니다. 제목이 무엇일까요?' : '앞사람이 그린 그림입니다. 무엇을 그렸을까요?'}</span>${t.hint ? `<p class="hintLine">첫 글자 힌트 · <b class="hand">${esc(t.hint)}</b></p>` : ''}${fog ? '<p class="sabLine" id="fogLine">안개에 걸렸습니다: 10초 뒤 그림이 선명해집니다</p>' : ''}${art(t.input).replace('class="art"', fog ? 'class="art fog"' : 'class="art"')}${eagle}<div class="row"><input id="txt" type="text" class="hand" maxlength="40"${eagle ? ' data-eagle="40"' : ''} placeholder="그림을 보고 문장으로 입력" autocomplete="off"><button type="button" class="pri" data-act="done">완료</button></div></div>`;
+  else if (t.kind === 'draw') body = `<div class="paper prompt"><span class="mut">${st.mode === 'stroke' ? '제시어' : '제시문'}${t.auto ? ' (앞사람 시간 초과로 랜덤 문구)' : ''}${t.base ? ' · 앞사람 그림에 이어서 그립니다' : ''}</span><p class="hand">${esc(t.input || '')}</p>${t.rule ? `<span class="ruleTag">제약 · ${RULES[t.rule.k][0]}</span>` : ''}<button type="button" class="pri big" data-act="done">완료</button></div>${padHTML(cfg)}`;
+  else body = `<div class="paper card-wide"><span class="mut">${st.mode === 'chain' ? '다 같이 완성한 그림입니다. 제목이 무엇일까요?' : '앞사람이 그린 그림입니다. 무엇을 그렸을까요?'}</span>${t.hint ? `<p class="hintLine">첫 글자 힌트 · <b class="hand">${esc(t.hint)}</b></p>` : ''}${fog ? '<p class="sabLine" id="fogLine">안개에 걸렸습니다: 10초 뒤 그림이 선명해집니다</p>' : ''}${art(t.input).replace('class="art"', fog ? 'class="art fog"' : 'class="art"')}${eagle}<div class="row"><input id="txt" type="text" class="hand" maxlength="40"${eagle ? ' data-eagle="40"' : ''} placeholder="${st.mode === 'stroke' ? '그림을 보고 단어 하나로 입력' : '그림을 보고 문장으로 입력'}" autocomplete="off"><button type="button" class="pri" data-act="done">완료</button></div></div>`;
   stage.innerHTML = `<section class="step">${head}${body}<div id="doneOv" class="overlay" hidden><div class="paper"><h2>완료!</h2><p class="mut" id="doneCnt"></p><button type="button" data-act="edit">수정하기</button></div></div></section>`;
   if (t.kind === 'draw') { S.pad = makePad($('#pad'), cfg); padUI(); } else $('#txt').focus();
   if (fog) setTimeout(() => { $('.card-wide .art.fog')?.classList.remove('fog'); $('#fogLine')?.remove(); }, 10000);
@@ -1302,14 +1342,18 @@ function submit(auto) {
 const sabHit = (st, k) => (st.sab?.[k] || 0) > (S.aug?.round === st.round && S.aug.pick === k ? 1 : 0); // 나 말고 누군가 고른 방해 증강
 function padCfg(st, rule, base) { // 모드·제약에 맞는 도구판 설정
   const all = TOOLS.map(t => t[0]), k = st.mode === 'stroke' ? 'one' : rule?.k;
-  const c = {tools: all, blind: !!st.opts?.blind && (st.mode === 'live' ? '블라인드: 내 그림은 다른 사람에게만 보입니다' : '블라인드: 내 그림은 제출한 뒤에 공개됩니다'), base: okImg(base) ? base : null};
+  const c = {tools: all, blind: !!st.opts?.blind && (['live', 'team'].includes(st.mode) ? '블라인드: 내 그림은 다른 사람에게만 보입니다' : '블라인드: 내 그림은 제출한 뒤에 공개됩니다'), base: okImg(base) ? base : null};
   if (k === 'one') Object.assign(c, {tools: ['pen'], one: true});
   else if (k === 'shapes') c.tools = ['rect', 'ellipse', 'tri', 'line', 'fill', 'pick'];
   else if (k === 'dots') Object.assign(c, {tools: ['pen'], dots: true});
   else if (k === 'colors2') Object.assign(c, {tools: all.filter(t => t !== 'pick'), colors: rule.colors.filter(x => /^#[0-9a-f]{6}$/i.test(x))});
   else if (k === 'max5') c.max = 5;
+  else if (k === 'tshape') Object.assign(c, {tools: ['rect', 'ellipse', 'tri', 'line'], colors: rule.colors, noUndo: true});
+  else if (k === 'tdots') Object.assign(c, {tools: ['pen'], dots: true, noUndo: true});
+  else if (k === 'tfree') Object.assign(c, {tools: ['pen', 'eraser'], colors: rule.colors, noUndo: true});
   else if (k === 'mirror') c.mirror = true;
   c.notes = k && RULES[k] ? [RULES[k][1]] : [];
+  c.wobble = !!st.opts?.wobble;
   if (sabHit(st, 'noundo') && k !== 'one') { c.tools = c.tools.filter(t => t !== 'eraser'); c.noUndo = true; c.notes.push('되돌리기 봉인: 지우개·되돌리기를 쓸 수 없습니다'); }
   return c;
 }
@@ -1323,11 +1367,11 @@ function padHTML(c) {
       <div class="sizes">${SIZES.map((s, i) => `<button type="button" class="sz" data-act="size" data-s="${s}" aria-label="굵기 ${i + 1}"><i style="width:${Math.min(s, 22)}px;height:${Math.min(s, 22)}px"></i></button>`).join('')}</div>
       ${c.one ? '<button type="button" class="tog" data-act="retry">다시 그리기</button>' : shapes ? '<button type="button" id="fillBtn" class="tog" data-act="shapeFill" aria-pressed="false">도형 속 채우기</button>' : ''}
     </div>
-    <div class="padWrap"><canvas id="pad" width="800" height="600"${c.mirror ? ' class="mirror"' : ''}></canvas>${c.blind ? `<div class="blindCover">${c.base ? `<img src="${c.base}" alt="">` : ''}<span>${c.blind}</span></div>` : ''}</div>
+    <div class="padWrap${c.wobble ? ' wobble' : ''}"><canvas id="pad" width="800" height="600"${c.mirror ? ' class="mirror"' : ''}></canvas>${c.blind ? `<div class="blindCover">${c.base ? `<img src="${c.base}" alt="">` : ''}<span>${c.blind}</span></div>` : ''}</div>
     <div class="colorCol">
       <div class="pal">${pal.map(([x, n]) => `<button type="button" class="sw" data-act="color" data-c="${x}" style="--c:${x}" title="${esc(n)}" aria-label="${esc(n)}"></button>`).join('')}</div>
       ${c.colors ? '' : `<label class="cur"><input type="color" id="cpick" value="${PAL[0][0]}">직접 고르기</label>`}
-      ${c.one || c.noUndo ? '' : '<div class="two"><button type="button" data-act="undo">되돌리기</button><button type="button" data-act="redo">다시 실행</button></div><button type="button" data-act="clear">전부 지우기</button>'}
+      ${c.one || c.noUndo ? '' : '<div class="undoRow"><button type="button" data-act="undo">되돌리기</button><button type="button" data-act="redo">다시 실행</button><button type="button" data-act="clear">전부 지우기</button></div>'}
     </div>
   </div>`;
 }
@@ -1343,21 +1387,21 @@ function makePad(cv, cfg = {tools: TOOLS.map(t => t[0])}) {
   const ink = (c, w) => { ctx.strokeStyle = ctx.fillStyle = c; ctx.lineWidth = w; ctx.lineCap = ctx.lineJoin = 'round'; };
   const full = () => ctx.getImageData(0, 0, W, Ht);
   const snap = () => { p.hist.length = p.pos + 1; p.hist.push(full()); if (p.hist.length > 30) p.hist.shift(); p.pos = p.hist.length - 1; };
-  let base0 = null, rs = null; // base0: 처음 상태(흰 종이 또는 앞사람 그림), rs: 지금 긋는 획
+  let base0 = null, rsm = {}; // base0: 처음 상태(흰 종이 또는 앞사람 그림), rsm: 사람별로 지금 긋는 획 (팀 그림은 동시에 여럿)
   // 펜·도형·채우기는 내 손과 원격 재생(실시간 맞히기)이 같은 함수를 써서 결과가 똑같이 나옴
-  const penDown = (a, c, w) => { rs = {pts: [a], c, w}; ink(c, w); ctx.beginPath(); ctx.arc(a[0], a[1], w / 2, 0, Math.PI * 2); ctx.fill(); };
-  const penMove = pts => {
-    if (!rs) return; ink(rs.c, rs.w);
+  const penDown = (a, c, w, k = '') => { rsm[k] = {pts: [a], c, w}; ink(c, w); ctx.beginPath(); ctx.arc(a[0], a[1], w / 2, 0, Math.PI * 2); ctx.fill(); };
+  const penMove = (pts, k = '') => {
+    const rs = rsm[k]; if (!rs) return; ink(rs.c, rs.w);
     for (const pt of pts) { // 새 점만 이어 그려서 획이 길어져도 버벅이지 않게
       const q = rs.pts, n = q.push(pt); ctx.beginPath();
       if (n < 3) { ctx.moveTo(...q[0]); ctx.lineTo(...q[1]); } else { ctx.moveTo(...mid(q[n - 3], q[n - 2])); ctx.quadraticCurveTo(...q[n - 2], ...mid(q[n - 2], q[n - 1])); }
       ctx.stroke();
     }
   };
-  const penUp = () => {
-    if (!rs) return; const q = rs.pts;
+  const penUp = (k = '') => {
+    const rs = rsm[k]; if (!rs) return; const q = rs.pts;
     if (q.length > 2) { ink(rs.c, rs.w); ctx.beginPath(); ctx.moveTo(...mid(q[q.length - 2], q[q.length - 1])); ctx.lineTo(...q[q.length - 1]); ctx.stroke(); }
-    rs = null; snap();
+    delete rsm[k]; snap();
   };
   const geo = (t, a, b, sh) => {
     let [x0, y0] = a, [x1, y1] = b;
@@ -1397,7 +1441,7 @@ function makePad(cv, cfg = {tools: TOOLS.map(t => t[0])}) {
   };
   p.undo = quiet => { if (p.pos > 0) { ctx.putImageData(p.hist[--p.pos], 0, 0); if (!quiet) emit({a: 'un'}); padUI(); } };
   p.redo = quiet => { if (p.pos < p.hist.length - 1) { ctx.putImageData(p.hist[++p.pos], 0, 0); if (!quiet) emit({a: 're'}); padUI(); } };
-  p.clear = quiet => { if (!base0) return; rs = null; ctx.putImageData(base0, 0, 0); if (p.max) { p.hist = []; p.pos = -1; } snap(); p.locked = false; if (!quiet) emit({a: 'cl'}); padUI(); };
+  p.clear = quiet => { if (!base0) return; rsm = {}; ctx.putImageData(base0, 0, 0); if (p.max) { p.hist = []; p.pos = -1; } snap(); p.locked = false; if (!quiet) emit({a: 'cl'}); padUI(); };
   p.retry = () => p.clear();
   p.blank = () => { if (!base0) return true; const a = new Uint32Array(full().data.buffer), b = new Uint32Array(base0.data.buffer); for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; };
   p.toData = () => { // 거울 캔버스는 그린 사람이 본 모습 그대로 넘김
@@ -1407,13 +1451,16 @@ function makePad(cv, cfg = {tools: TOOLS.map(t => t[0])}) {
   };
   p.apply = op => { // 남이 그리는 동작 재생 (값은 믿지 않고 형식부터 확인)
     if (!op || typeof op !== 'object') return;
-    const w = +op.w, okW = w > 0 && w <= 80;
-    if (op.a === 'pd' && okPt(op.p) && okHex(op.c) && okW) penDown(op.p, op.c, w);
-    else if (op.a === 'pm' && Array.isArray(op.p) && op.p.length <= 400 && op.p.every(okPt)) penMove(op.p);
-    else if (op.a === 'pu') penUp();
+    const sh = p.cur && !p.cur.pen ? p.cur : null; // 내가 도형을 끌고 있으면 미리보기를 걷고 그린 뒤 다시 얹음
+    if (sh) ctx.putImageData(sh.base, 0, 0);
+    const w = +op.w, okW = w > 0 && w <= 80, k = '@' + (op.by || '');
+    if (op.a === 'pd' && okPt(op.p) && okHex(op.c) && okW) penDown(op.p, op.c, w, k);
+    else if (op.a === 'pm' && Array.isArray(op.p) && op.p.length <= 400 && op.p.every(okPt)) penMove(op.p, k);
+    else if (op.a === 'pu') penUp(k);
     else if (op.a === 'sh' && ['line', 'rect', 'ellipse', 'tri'].includes(op.t) && Array.isArray(op.p) && op.p.length === 4 && op.p.every(Number.isFinite) && okHex(op.c) && okW) { drawShape(op.t, op.p, op.c, w, !!op.f); snap(); }
     else if (op.a === 'fl' && okPt(op.p) && okHex(op.c)) { if (flood(op.p, op.c)) snap(); }
     else if (op.a === 'un') p.undo(true); else if (op.a === 're') p.redo(true); else if (op.a === 'cl') p.clear(true);
+    if (sh) { sh.base = full(); if (sh.g) drawShape(p.tool, sh.g, p.color, p.size, p.fill); }
   };
   if (!cfg.view) {
     cv.addEventListener('pointerdown', e => {
@@ -1477,7 +1524,7 @@ function lvOpsFor(st) {
 function buildLive(st, ok) {
   S.pad = null; S.opQ = []; clearTimeout(S.opT); S.opT = 0;
   if (!ok) { stage.innerHTML = '<p class="wait">불러오는 중입니다…</p>'; return; }
-  const L = st.lv, me = L.drawer === S.cid, cfg = me ? padCfg(st, S.cands.rule) : {tools: [], view: true};
+  const L = st.lv, me = L.drawers.includes(S.cid), cfg = me ? padCfg(st, S.cands.rule) : {tools: [], view: true};
   S.chatN = -1; S.scribN = -1; S.scribOn = false;
   const eagle = !me && sabHit(st, 'eagle');
   const pad = me ? padHTML(cfg) : `<div class="paper padCard view"><div class="padWrap"><canvas id="pad" width="800" height="600"${L.rule === 'mirror' ? ' class="mirror"' : ''}></canvas></div></div>`;
@@ -1513,7 +1560,7 @@ function livePad(cfg) { // 지금까지의 획을 처음부터 다시 그림 (�
   const st = S.st, old = $('#pad'), cv = old.cloneNode(false);
   old.replaceWith(cv);
   S.pad = makePad(cv, cfg);
-  if (st.lv.drawer === S.cid) S.pad.onOp = queueOp;
+  if (st.lv.drawers.includes(S.cid)) S.pad.onOp = queueOp;
   for (const o of lvOpsFor(st)) S.pad.apply(o);
   padUI();
 }
@@ -1540,15 +1587,18 @@ function sendGuess() {
 }
 function updateLive(st) {
   const L = st.lv, info = $('#lvInfo'); if (!L || !info) return;
-  const me = L.drawer === S.cid, player = st.order.includes(S.cid), got = L.guessed[S.cid], ph = st.phase;
+  const me = L.drawers.includes(S.cid), picker = L.drawer === S.cid, player = st.order.includes(S.cid), got = L.guessed[S.cid], ph = st.phase, team = L.drawers.length > 1;
+  const who = L.drawers.map(nm).join(' · ');
   S.span = ph === 'pick' ? LIVE_PICK : ph === 'answer' ? LIVE_ANS : PRESETS[st.preset].d * 1000;
   if (me && S.pad) S.pad.ready = ph === 'live';
-  $('#lvTitle').textContent = me ? '내가 그릴 차례' : `${nm(L.drawer)}의 그림`;
+  $('#lvTitle').textContent = me ? (team ? '우리 팀이 그릴 차례' : '내가 그릴 차례') : `${who}의 그림`;
   const w = me && S.word?.round === st.round && S.word.turn === L.turn ? S.word.word : '';
   const hint = !me && S.lhint?.round === st.round && S.lhint.turn === L.turn ? S.lhint.hint : L.hint; // 매의 눈: 첫 글자 힌트를 처음부터
-  const tags = (L.rule && RULES[L.rule] ? `<span class="ruleTag">제약 · ${RULES[L.rule][0]}</span>` : '') + (L.link ? `<span class="linkTag">끝말 이음 · 앞 단어 ${esc(L.link)}</span>` : '');
-  const html = ph === 'pick' ? `<span class="mut">${me ? '그릴 단어를 고르는 중입니다' : `${esc(nm(L.drawer))}님이 그릴 단어를 고르는 중입니다`}</span>`
-    : me ? `<span class="mut">제시어</span><p class="hand">${esc(w)}</p>${tags}`
+  const scribTip = !me && ph === 'live' && S.aug?.round === st.round && S.aug.pick === 'scribble' && L.scrib.filter(x => x.by === S.cid).length < 3 ? '<span class="sabLine small">나도 그릴래: 채팅 위 "낙서하기"를 누르고 그림 위에 그립니다</span>' : '';
+  const tags = scribTip + (L.rule && RULES[L.rule] ? `<span class="ruleTag">제약 · ${RULES[L.rule][0]}</span>` : '') + (L.link ? `<span class="linkTag">끝말 이음 · 앞 단어 ${esc(L.link)}</span>` : '');
+  const mate = me && team ? `<span class="mut small">팀원: ${L.drawers.filter(c => c !== S.cid).map(c => `${esc(nm(c))}(${RULES[L.roles?.[c]]?.[0] || ''})`).join(', ')}</span>` : '';
+  const html = ph === 'pick' ? `<span class="mut">${picker ? '그릴 단어를 고르는 중입니다' : `${esc(nm(L.drawer))}님이 그릴 단어를 고르는 중입니다`}</span>`
+    : me ? `<span class="mut">제시어</span><p class="hand">${esc(w)}</p>${tags}${mate}`
     : `<span class="mut">${hint ? '힌트' : '그림을 보고 채팅으로 정답을 입력합니다'}</span><p class="hand">${esc(hint)}${hint ? `<small class="mut"> ${hint.length}글자</small>` : ''}</p>${tags}`;
   if (info.dataset.h !== html) { info.dataset.h = html; info.innerHTML = html; }
   if (S.chatN !== L.cn) { // 새로 맞힌 사람이 있으면 효과음
@@ -1562,7 +1612,7 @@ function updateLive(st) {
   gi.disabled = $('#gBtn').disabled = !can;
   gi.placeholder = me ? '그리는 중' : !player ? '관전 중' : got ? '정답!' : ph === 'live' ? '정답 입력' : '대기 중';
   if (can && S.lvFocus !== st.round + ':' + L.turn) { S.lvFocus = st.round + ':' + L.turn; gi.focus(); }
-  $('#strip').innerHTML = st.order.map(cid => { const p = pl(cid) || {}; return `<span class="chipP${p.online ? '' : ' off'}${L.guessed[cid] ? ' ok' : ''}${cid === L.drawer ? ' drw' : ''}">${face(cid, 26)}<em>${esc(p.name)}</em><i class="pts">${L.pts[cid] || 0}</i></span>`; }).join('');
+  $('#strip').innerHTML = st.order.map(cid => { const p = pl(cid) || {}; return `<span class="chipP${p.online ? '' : ' off'}${L.guessed[cid] ? ' ok' : ''}${L.drawers.includes(cid) ? ' drw' : ''}">${face(cid, 26)}<em>${esc(p.name)}</em><i class="pts">${L.pts[cid] || 0}</i></span>`; }).join('');
   const sc = $('#scrib'), mine = L.scrib.filter(x => x.by === S.cid).length, sb = $('#scribBtn');
   if (sc && S.scribN !== L.scrib.length) { S.scribN = L.scrib.length; const x = sc.getContext('2d'); x.clearRect(0, 0, 800, 600); for (const q of L.scrib) scribLine(x, q.pts); }
   const canScrib = ph === 'live' && !me && S.aug?.round === st.round && S.aug.pick === 'scribble' && mine < 3;
@@ -1570,21 +1620,21 @@ function updateLive(st) {
   sb.hidden = !canScrib; sb.textContent = S.scribOn ? `낙서 그리는 중 (남은 ${3 - mine}번)` : `낙서하기 (남은 ${3 - mine}번)`; sb.classList.toggle('on', S.scribOn);
   if (sc) sc.classList.toggle('on', S.scribOn);
   const ov = $('#lvOv'), k = ph + L.turn;
-  if (ph === 'live' || (ph === 'pick' && !me)) { ov.hidden = true; return; }
+  if (ph === 'live' || (ph === 'pick' && !picker)) { ov.hidden = true; return; }
   if (ov.dataset.k === k) { $$('#lvCard .like').forEach(b => { const a = st.likes?.[b.dataset.k] || []; b.querySelector('b').textContent = a.length; b.classList.toggle('on', a.includes(S.cid)); }); return; }
   ov.dataset.k = k; ov.hidden = false;
   const c = S.cands;
   $('#lvCard').innerHTML = ph === 'pick'
     ? `<h2>그릴 단어를 고릅니다</h2><p class="mut">${LIVE_PICK / 1000}초 안에 고르지 않으면 랜덤으로 정해집니다</p><div class="cands">${c.cands.map((x, i) => `<button type="button" class="cand${x === c.link ? ' link' : ''}" data-act="pickw" data-i="${i}"><b class="hand">${esc(x)}</b>${x === c.link ? `<small>끝말 이음 +1 · ${esc(c.prev)} → ${esc(x)}</small>` : ''}</button>`).join('')}</div>`
     : `<p class="mut">정답</p><div class="secret hand">${esc(L.word)}</div>${L.link ? '<span class="linkTag">끝말 이음 단어</span>' : ''}<button type="button" class="like big" data-act="like" data-k="L${L.turn}"${me ? ' disabled title="내 그림"' : ''}>이 그림 좋아요 ♥ <b>0</b></button>${Object.keys(L.gain).length
-      ? `<ul class="gains">${Object.entries(L.gain).sort((a, b) => b[1] - a[1]).map(([g, v]) => `<li>${face(g, 26)}<b>${esc(nm(g))}</b>${g === L.drawer ? '<span class="mut small">그림</span>' : ''}<span class="plus">+${v}</span></li>`).join('')}</ul>`
+      ? `<ul class="gains">${Object.entries(L.gain).sort((a, b) => b[1] - a[1]).map(([g, v]) => `<li>${face(g, 26)}<b>${esc(nm(g))}</b>${L.drawers.includes(g) ? '<span class="mut small">그림</span>' : ''}<span class="plus">+${v}</span></li>`).join('')}</ul>`
       : '<p class="mut">아무도 맞히지 못했습니다.</p>'}`;
   if (ph === 'answer') sfx('pop');
   $$('#lvCard .like').forEach(b => { const a = st.likes?.[b.dataset.k] || []; b.querySelector('b').textContent = a.length; b.classList.toggle('on', a.includes(S.cid)); });
 }
 
 function entry(e, s, word, c) {
-  const md = S.st?.mode, label = (s === 0 ? (md === 'chain' ? '제시문' : '첫 문장') : e.kind === 'img' ? (md === 'chain' && s > 1 ? '이어 그리기' : '그림') : md === 'chain' ? '제목 맞히기' : '맞히기')
+  const md = S.st?.mode, label = (s === 0 ? (md === 'chain' ? '제시문' : md === 'stroke' ? '제시어' : '첫 문장') : e.kind === 'img' ? (md === 'chain' && s > 1 ? '이어 그리기' : '그림') : md === 'chain' ? '제목 맞히기' : '맞히기')
     + (e.auto ? ' · 시간 초과로 랜덤 문구' : '') + (e.skip ? ' · 덧그리지 않고 넘김' : '') + (e.rule && RULES[e.rule] ? ` · 제약: ${RULES[e.rule][0]}` : '');
   const body = e.kind === 'img' ? art(e.v) : `<p class="bubble hand">${e.v ? mark(e.v, word) : '<span class="mut">(시간 초과)</span>'}</p>`;
   const like = c !== undefined && e.kind === 'img' && e.v && !e.skip ? `<button type="button" class="like" data-act="like" data-k="${c}:${s}"${e.by === S.cid ? ' disabled title="내 그림"' : ''}>♥ <b>0</b></button>` : '';
@@ -1649,17 +1699,28 @@ const bestPts = (r, c) => (r.best || []).filter(b => b.by === c).length * 2;
 const bestCard = (r, st) => !r.best?.length ? '' : `<div class="paper span2"><h3>베스트 그림 <span class="mut small">좋아요를 가장 많이 받은 그림 · 그린 사람 +2점</span></h3><div class="bests">${r.best.map(b => {
   const [c, s] = b.k.split(':').map(Number), e = b.k[0] === 'L' ? null : (S.album[c] || [])[s], t = b.k[0] === 'L' ? r.turns.find(x => 'L' + x.turn === b.k) : null;
   return `<div class="best">${e ? art(e.v) : `<p class="hand">${esc(t?.word || '')}</p><button type="button" data-act="replay" data-t="${t?.turn}">다시 보기</button>`}<p>${face(b.by, 26)}<b>${esc(nm(b.by))}</b> <span class="mut">♥ ${b.n}</span></p></div>`; }).join('')}</div></div>`;
-const saveCard = st => st.result.mode === 'live' ? '' : `<div class="paper span2"><h3>앨범 저장</h3><div class="saveRow">${st.order.map((cid, i) => `<button type="button" data-act="saveAlb" data-i="${i}">${face(cid, 22)}${esc(nm(cid))}의 앨범</button>`).join('')}</div><p class="mut small" style="margin:6px 0 0">앨범 하나를 긴 그림 파일(PNG)로 저장합니다.</p></div>`;
+const saveCard = st => ['live', 'team'].includes(st.result.mode) ? '' : `<div class="paper span2"><h3>앨범 저장</h3><div class="saveRow">${st.order.map((cid, i) => `<button type="button" data-act="saveAlb" data-i="${i}">${face(cid, 22)}${esc(nm(cid))}의 앨범</button>`).join('')}</div><p class="mut small" style="margin:6px 0 0">앨범 하나를 긴 그림 파일(PNG)로 저장합니다.</p></div>`;
+function teamCard(st) { // 팀 순위: 2인 팀 그리기는 이번 판, 몰래 팀전은 이번 판(연속 게임이면 합산)
+  const r = st.result, sum = cs => cs.reduce((a, c) => a + (r.delta[c] || 0), 0);
+  let teams;
+  if (r.tm) teams = r.tm.map((cs, k) => ({name: `${k + 1}팀`, cs, pts: sum(cs)}));
+  else if (st.hidden) {
+    const mt = st.match ? (st.match.teams || st.hidden) : st.hidden, ids = Object.keys(mt);
+    teams = [0, 1].map(k => { const cs = ids.filter(c => mt[c] === k); return {name: TCOL[k], cs, pts: st.match ? cs.reduce((a, c) => a + matchPts(st, pl(c) || {score: 0}), 0) : sum(cs)}; });
+  } else return '';
+  const top = Math.max(...teams.map(t => t.pts)), win = teams.filter(t => t.pts === top);
+  return `<div class="paper span2 teamCard"><h3>${r.tm ? '팀 순위' : `몰래 팀전 결과${st.match ? ' · 연속 게임 합산' : ''}`}</h3><p class="win">${win.length > 1 ? '무승부!' : `${esc(win[0].name)} 승리!`}</p><ul class="teams">${teams.sort((a, b) => b.pts - a.pts).map(t => `<li${t.pts === top ? ' class="top"' : ''}><b>${esc(t.name)}</b><span>${t.cs.map(c => face(c, 24) + esc(nm(c))).join(' ')}</span><span class="pts">${t.pts}점</span></li>`).join('')}</ul></div>`;
+}
 const clueLine = st => S.clue?.round === st.round ? `<p class="clue">${esc(S.clue.text)}</p>` : '';
 const augCard = (r, st) => !r.augs ? '' : `<div class="paper span2"><h3>이번 판 증강</h3><ul class="augList">${st.order.filter(c => AUGS[r.augs[c]]).map(c => `<li>${face(c, 26)}<b>${esc(nm(c))}</b><span class="augTag${SABO.includes(r.augs[c]) ? ' sabo' : ''}">${AUGS[r.augs[c]][0]}</span><span class="mut small">${AUGS[r.augs[c]][1]}</span></li>`).join('')}</ul></div>`;
 function buildResultAll(st) {
-  const r = st.result, sign = n => n > 0 ? `+${n}` : String(n), spy = r.mode === 'all', lv = r.mode === 'live';
+  const r = st.result, sign = n => n > 0 ? `+${n}` : String(n), spy = r.mode === 'all', lv = r.mode === 'live' || r.mode === 'team';
   const ranked = [...st.order].sort((a, b) => r.delta[b] - r.delta[a]), top = ranked[0];
   const rows = ranked.map(c => { const x = r.row[c]; return `<tr><td><span class="who2">${face(c, 26)}<b>${esc(nm(c))}</b></span></td>${spy ? `<td class="l"><mark class="hand">${esc(r.words[c])}</mark></td>` : ''}${lv ? `<td>${sign(x.guess)}</td><td>${sign(x.draw)}</td><td>${sign(x.link)}</td>` : `<td>${sign(x.acc)}</td><td>${sign(x.draw)}</td>`}${r.best?.length ? `<td>${sign(bestPts(r, c))}</td>` : ''}${spy ? `<td>${sign(x.plant)}</td><td>${sign(x.trap)}</td><td>${sign(x.ded)}</td><td>${sign(x.hide)}</td>` : ''}<td><b>${sign(r.delta[c])}</b></td></tr>`; }).join('');
   const gs = !spy ? '' : Object.entries(r.guesses).map(([g, x]) => `<li class="${x.ok ? 'ok' : 'no'}">${face(g, 26)}<b>${esc(nm(g))}</b><span class="mut">→ ${esc(nm(x.to))}</span><span class="hand">${esc(x.text)}</span><span class="res">${x.ok ? '정답' : '오답'}</span></li>`).join('');
   const hits = !spy ? '' : r.hits.map(([c, s, o]) => { const e = (S.album[c] || [])[s]; return e ? `<li><span class="mut small">${esc(nm(e.by))} → ${esc(nm(o))}의 지령 · ${esc(nm(st.order[c]))}의 앨범 ${s + 1}단계</span><p class="hand">${mark(e.v, r.all)}</p></li>` : ''; }).join('');
-  const board = st.players.filter(p => st.order.includes(p.cid) || p.score).sort((a, b) => b.score - a.score).map((p, i, a) => `<li><span class="rk">${1 + a.filter(q => q.score > p.score).length}</span>${face(p.cid, 30)}<b>${esc(p.name)}</b><span class="pts">${r.delta[p.cid] ? `<span class="plus">${sign(r.delta[p.cid])}</span> ` : ''}${p.score}점</span></li>`).join('');
-  stage.innerHTML = `<section class="result">
+  const board = st.players.filter(p => st.order.includes(p.cid) || p.score).sort((a, b) => matchPts(st, b) - matchPts(st, a)).map((p, i, a) => `<li><span class="rk">${1 + a.filter(q => matchPts(st, q) > matchPts(st, p)).length}</span>${face(p.cid, 30)}<b>${esc(p.name)}</b><span class="pts">${r.delta[p.cid] ? `<span class="plus">${sign(r.delta[p.cid])}</span> ` : ''}${matchPts(st, p)}점</span></li>`).join('');
+  stage.innerHTML = `<section class="result">${matchHead(st)}${teamCard(st)}
    <div class="paper verdict span2"><div class="stamp blue">작전 종료</div>
      <div class="spyWho">${face(top, 76)}<div><p class="mut">이번 판 최고 점수</p><h2>${esc(nm(top))}</h2><p><b>${sign(r.delta[top])}</b>점</p></div></div></div>
    <div class="paper span2"><h3>점수 내역</h3><div class="scroll"><table class="sheet"><thead><tr><th>요원</th>${spy ? '<th class="l">지령</th>' : ''}${lv ? '<th>맞히기</th><th>그리기</th><th>끝말</th>' : '<th>정답</th><th>그림</th>'}${r.best?.length ? '<th>베스트</th>' : ''}${spy ? '<th>지령 성공</th><th>함정</th><th>추리</th><th>숨기</th>' : ''}<th>합계</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -1667,9 +1728,9 @@ function buildResultAll(st) {
    ${spy ? `<div class="paper"><h3>지령 추리 결과</h3>${gs ? `<ul class="guesses">${gs}</ul>` : '<p class="mut">아무도 추리하지 않았습니다.</p>'}</div>
    <div class="paper"><h3>남의 지령을 쓴 곳</h3>${hits ? `<ul class="hits">${hits}</ul>` : '<p class="mut">아무도 함정에 걸리지 않았습니다.</p>'}</div>` : ''}
    ${bestCard(r, st)}${augCard(r, st)}${saveCard(st)}
-   ${lv ? `<div class="paper span2"><h3>그림 목록</h3><ul class="turns">${r.turns.map(t => `<li>${face(t.drawer, 26)}<b>${esc(nm(t.drawer))}</b><span class="hand">${esc(t.word)}</span>${t.link ? '<span class="linkTag">끝말 이음</span>' : ''}<span class="mut">${t.got.length ? `${t.got.length}명 맞힘` : '아무도 못 맞힘'}</span><button type="button" class="small" data-act="replay" data-t="${t.turn}">다시 보기</button></li>`).join('')}</ul></div>` : ''}
-   <div class="paper span2"><h3>점수판</h3><ul class="board">${board}</ul></div>
-   <div class="ctlRow span2">${st.host === S.cid ? '<button type="button" data-act="lobby">대기실로</button><button type="button" class="pri big" data-act="again">다음 판</button>' : '<span class="mut-w">방장이 다음 판을 준비하는 중입니다…</span>'}</div>
+   ${lv ? `<div class="paper span2"><h3>그림 목록</h3><ul class="turns">${r.turns.map(t => `<li>${(t.drawers || [t.drawer]).map(c => face(c, 26)).join('')}<b>${esc((t.drawers || [t.drawer]).map(nm).join(' · '))}</b><span class="hand">${esc(t.word)}</span>${t.link ? '<span class="linkTag">끝말 이음</span>' : ''}<span class="mut">${t.got.length ? `${t.got.length}명 맞힘` : '아무도 못 맞힘'}</span><button type="button" class="small" data-act="replay" data-t="${t.turn}">다시 보기</button></li>`).join('')}</ul></div>` : ''}
+   <div class="paper span2"><h3>${st.match ? `연속 게임 누적 점수 <span class="mut small">${st.match.i + 1} / ${st.match.list.length}판</span>` : '누적 점수'}</h3><ul class="board">${board}</ul></div>
+   <div class="ctlRow span2">${st.host === S.cid ? `<button type="button" data-act="lobby">대기실로</button><button type="button" class="pri big" data-act="again">${nextBtn(st)}</button>` : '<span class="mut-w">방장이 다음 판을 준비하는 중입니다…</span>'}</div>
   </section>`;
 }
 function albumView() {
@@ -1683,7 +1744,7 @@ function download(url, name) { const a = document.createElement('a'); a.href = u
 function replay(t) { // 실시간 맞히기 그림을 처음부터 빠르게 다시 그림
   const st = S.st, tr = st.result?.turns?.find(x => x.turn === t), rp = S.rep?.round === st.round ? S.rep.reps.find(x => x.turn === t) : null;
   if (!tr || !rp) return toast('다시 보기 정보를 받는 중입니다.');
-  $('#repTitle').textContent = `${nm(tr.drawer)}의 그림 · ${tr.word}`;
+  $('#repTitle').textContent = `${(tr.drawers || [tr.drawer]).map(nm).join(' · ')}의 그림 · ${tr.word}`;
   const old = $('#repCv'), cv = old.cloneNode(false); old.replaceWith(cv); cv.classList.toggle('mirror', tr.rule === 'mirror');
   $('#repOv').hidden = false;
   const pad = makePad(cv, {tools: [], view: true}), ops = rp.ops, per = Math.max(1, Math.ceil(ops.length / 240)), gen = S.repGen = (S.repGen || 0) + 1;
@@ -1706,7 +1767,7 @@ async function saveAlbum(c) { // 앨범 하나를 세로로 긴 PNG로 저장
   for (const {e, s, lines, h} of blocks) {
     x.fillStyle = '#fff'; x.beginPath(); x.roundRect(P - 10, y - 8, IW + 20, h - 12, 16); x.fill();
     x.fillStyle = colr(e.by); x.beginPath(); x.arc(P + 10, y + 16, 9, 0, Math.PI * 2); x.fill();
-    x.fillStyle = '#151935'; x.font = `20px ${J}`; x.fillText(`${nm(e.by)} · ${s === 0 ? '첫 문장' : e.kind === 'img' ? '그림' : '맞히기'}`, P + 28, y + 16);
+    x.fillStyle = '#151935'; x.font = `20px ${J}`; x.fillText(`${nm(e.by)} · ${s === 0 ? (st.mode === 'stroke' ? '제시어' : '첫 문장') : e.kind === 'img' ? '그림' : '맞히기'}`, P + 28, y + 16);
     const top = y + 40;
     if (e.kind === 'img') { if (imgs[s]) x.drawImage(imgs[s], P, top, IW, IH); else { x.fillStyle = '#9aa0b4'; x.fillText('(빈 그림)', P + 16, top + 30); } x.strokeStyle = '#e2e5f0'; x.lineWidth = 2; x.strokeRect(P, top, IW, IH); }
     else { x.fillStyle = '#f2f4fb'; x.beginPath(); x.roundRect(P, top, IW, lines.length * 40 + 16, 12); x.fill(); x.fillStyle = '#151935'; x.font = HAND; lines.forEach((l, i) => x.fillText(l, P + 16, top + 28 + i * 40)); }
@@ -1735,15 +1796,15 @@ function buildResult(st) {
   const voters = to => Object.keys(r.votes).filter(v => r.votes[v] === to).map(nm).join(', ');
   const rows = st.order.filter(c => r.tally[c]).sort((a, b) => r.tally[b] - r.tally[a]).map(c => `<li class="${c === r.spy ? 'spy' : ''}"><div class="trow">${face(c, 30)}<b>${esc(nm(c))}</b><span class="mut small">← ${esc(voters(c))}</span><span class="n">${r.tally[c]}표</span></div><div class="bar"><i style="width:${r.tally[c] / max * 100}%"></i></div></li>`).join('') || '<li class="mut">아무도 투표하지 않았습니다.</li>';
   const hits = r.hits.map(([c, s]) => { const e = (S.album[c] || [])[s]; return e ? `<li><span class="mut small">${esc(nm(st.order[c]))}의 앨범 · ${s + 1}단계 · ${esc(nm(e.by))}</span><p class="hand">${mark(e.v, r.all)}</p></li>` : ''; }).join('');
-  const board = st.players.filter(p => st.order.includes(p.cid) || p.score).sort((a, b) => b.score - a.score).map((p, i, a) => `<li><span class="rk">${1 + a.filter(q => q.score > p.score).length}</span>${face(p.cid, 30)}<b>${esc(p.name)}</b><span class="pts">${r.delta[p.cid] ? `<span class="plus">+${r.delta[p.cid]}</span> ` : ''}${p.score}점</span></li>`).join('');
-  stage.innerHTML = `<section class="result">
+  const board = st.players.filter(p => st.order.includes(p.cid) || p.score).sort((a, b) => matchPts(st, b) - matchPts(st, a)).map((p, i, a) => `<li><span class="rk">${1 + a.filter(q => matchPts(st, q) > matchPts(st, p)).length}</span>${face(p.cid, 30)}<b>${esc(p.name)}</b><span class="pts">${r.delta[p.cid] ? `<span class="plus">+${r.delta[p.cid]}</span> ` : ''}${matchPts(st, p)}점</span></li>`).join('');
+  stage.innerHTML = `<section class="result">${matchHead(st)}${teamCard(st)}
    <div class="paper verdict span2"><div class="stamp${r.caught ? '' : ' blue'}">${r.caught ? '검거 성공' : '스파이 탈출'}</div>
      <div class="spyWho">${face(r.spy, 76)}<div><p class="mut">스파이는</p><h2>${esc(nm(r.spy))}</h2><p>비밀 단어 <mark class="hand" style="font-size:24px">${esc(r.word)}</mark> · 퍼진 앨범 <b>${r.spread}</b>개</p></div></div></div>
    <div class="paper"><h3>투표 결과</h3><ul class="tally">${rows}</ul></div>
    <div class="paper"><h3>${esc(jo(r.word, '이', '가'))} 퍼진 곳</h3>${hits ? `<ul class="hits">${hits}</ul>` : '<p class="mut">아무도 쓰지 않았습니다. 스파이 작전 실패!</p>'}</div>
    ${bestCard(r, st)}${augCard(r, st)}${saveCard(st)}
-   <div class="paper span2"><h3>점수판</h3><ul class="board">${board}</ul></div>
-   <div class="ctlRow span2">${st.host === S.cid ? '<button type="button" data-act="lobby">대기실로</button><button type="button" class="pri big" data-act="again">다음 판</button>' : '<span class="mut-w">방장이 다음 판을 준비하는 중입니다…</span>'}</div>
+   <div class="paper span2"><h3>${st.match ? `연속 게임 누적 점수 <span class="mut small">${st.match.i + 1} / ${st.match.list.length}판</span>` : '누적 점수'}</h3><ul class="board">${board}</ul></div>
+   <div class="ctlRow span2">${st.host === S.cid ? `<button type="button" data-act="lobby">대기실로</button><button type="button" class="pri big" data-act="again">${nextBtn(st)}</button>` : '<span class="mut-w">방장이 다음 판을 준비하는 중입니다…</span>'}</div>
   </section>`;
 }
 
@@ -1788,6 +1849,16 @@ const ACT = {
     renderLook(); toHost?.({t: 'look', look: S.look});
   },
   emoMenu: () => { $('#emoMenu').hidden = !$('#emoMenu').hidden; },
+  qAdd: b => { if (H?.phase === 'lobby' && H.queue.length < 10) { H.queue.push(b.dataset.m); hostSync(); } },
+  qDel: b => { if (H?.phase === 'lobby') { H.queue.splice(+b.dataset.i, 1); hostSync(); } },
+  cwAdd: () => { // 우리끼리 제시어 추가 (띄어쓰기는 빼고, 12자·60개까지, 이 컴퓨터에 저장)
+    const el = $('#cwIn'); if (!H || !el) return;
+    for (const raw of el.value.split(/[,，]/)) { const w = raw.replace(/\s+/g, '').slice(0, 12); if (w && !H.custom.includes(w) && H.custom.length < 60) H.custom.push(w); }
+    el.value = ''; el.focus();
+    try { localStorage.setItem('dp-words', JSON.stringify(H.custom)); } catch {}
+    hostSync();
+  },
+  cwDel: b => { if (!H) return; H.custom.splice(+b.dataset.i, 1); try { localStorage.setItem('dp-words', JSON.stringify(H.custom)); } catch {} hostSync(); },
   like: b => toHost?.({t: 'like', k: b.dataset.k}),
   saveAlb: b => saveAlbum(+b.dataset.i),
   replay: b => replay(+b.dataset.t),
@@ -1848,7 +1919,7 @@ document.addEventListener('change', e => { if (e.target.id === 'sfxVol') sfx('po
 document.addEventListener('keydown', e => {
   if (e.isComposing || e.keyCode === 229) return; // 한글 조합 중 Enter는 무시
   const id = e.target.id;
-  if (e.key === 'Enter') { if (id === 'txt') { e.preventDefault(); submit(false); } else if (id === 'gIn') { e.preventDefault(); sendGuess(); } else if (id === 'dedTxt') ACT.deduce(); else if (id === 'codeIn') joinRoom(false); else if (id === 'ipIn') joinRoom(true); return; }
+  if (e.key === 'Enter') { if (id === 'txt') { e.preventDefault(); submit(false); } else if (id === 'gIn') { e.preventDefault(); sendGuess(); } else if (id === 'cwIn') { e.preventDefault(); ACT.cwAdd(); } else if (id === 'dedTxt') ACT.deduce(); else if (id === 'codeIn') joinRoom(false); else if (id === 'ipIn') joinRoom(true); return; }
   if (e.target.matches('input')) return;
   const k = e.key.toLowerCase();
   if (S.st && !e.ctrlKey && !e.metaKey && !e.altKey && /^[1-8]$/.test(e.key)) return sendEmo(+e.key - 1); // 숫자키 1~8 = 감정표현
@@ -1863,7 +1934,8 @@ function tick() {
   if (bar) bar.style.width = Math.min(100, left / S.span * 100) + '%';
   const lv = st.lv, timed = ['step', 'vote', 'deduce', 'pick', 'live', 'aug'].includes(st.phase);
   const mine = st.order.includes(S.cid) && (st.phase === 'step' ? !S.sent : st.phase === 'vote' ? !S.vote : st.phase === 'deduce' ? !S.dedSent : st.phase === 'aug' ? !(S.aug?.round === st.round && S.aug.pick) : st.phase === 'pick' ? lv?.drawer === S.cid : lv?.drawer === S.cid || !lv?.guessed[S.cid]);
-  BGM.hot = timed && left > 0 && left < 10000;
+  const hot = timed && left > 0 && left < 10000;
+  if (hot !== BGM.hot) { BGM.hot = hot; if (BGM.el) BGM.el.playbackRate = hot ? 1.1 : 1; } // 10초 남으면 음악이 살짝 빨라짐
   const s1 = Math.ceil(left / 1000);
   if (s1 !== S.lastSec) { S.lastSec = s1; if (timed && mine && sec) { if (s1 === 10) sfx('warn'); else if (s1 >= 1 && s1 <= 5) sfx(s1 <= 3 ? 'tick2' : 'tick'); } }
   if (st.phase === 'step' && left <= 0 && !S.auto && S.task?.step === st.step && S.task.round === st.round && st.order.includes(S.cid)) { S.auto = true; if (!S.sent) submit(true); }
