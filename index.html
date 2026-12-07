@@ -240,9 +240,7 @@ main{max-width:1180px;margin:0 auto;padding:clamp(14px,2.6vw,28px) max(3vw,14px)
 .matchBar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--j)}
 .finale{text-align:center;display:grid;justify-items:center}.finale .stamp{font-size:clamp(32px,4.5vw,48px);width:auto}.podium{width:min(560px,100%);display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:end;gap:10px;margin-top:10px}
 .pod{display:grid;justify-items:center;gap:4px;padding:12px 6px;border-radius:14px;background:var(--soft)}.pod.r1{background:var(--hl);padding-block:18px}.pod .rk{font-family:var(--j);font-size:20px}.pod b{font-size:18px}
-.padWrap.wobble{animation:wob 6s ease-in-out infinite}
-@keyframes wob{0%,100%{transform:translate(0,0)}20%{transform:translate(40px,-18px)}40%{transform:translate(-34px,22px)}60%{transform:translate(26px,30px)}80%{transform:translate(-38px,-14px)}}
-@media(max-width:600px){@keyframes wob{0%,100%{transform:translate(0,0)}25%{transform:translate(14px,-8px)}50%{transform:translate(-12px,10px)}75%{transform:translate(10px,12px)}}}
+.padWrap.wobble{transition:transform .06s ease-out}
 .cwRow input{flex:1;min-width:0;font-size:17px}.cwList{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cw{min-height:30px;padding:2px 10px;border-radius:99px;font-size:14px}
 .like{min-height:30px;margin-left:auto;padding:2px 12px;border-radius:99px;font-size:15px}.like.on{background:#ff4b8b;color:#fff}.like.big{margin:0;font-size:17px;padding:6px 16px}
 .bests{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.best{display:grid;gap:6px;justify-items:start}.best .art{max-height:240px}.best p{display:flex;align-items:center;gap:6px;margin:0}
@@ -392,7 +390,7 @@ const jo = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return 
 const okImg = v => typeof v === 'string' && v.length < 600000 && /^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v);
 const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 1800); };
 
-const PREFIX = 'drawing-party-v8-', PORT = 37373, MAXP = 8, MINP = 3;
+const PREFIX = 'drawing-party-v9-', PORT = 37373, MAXP = 8, MINP = 3;
 const COLORS = ['#ff6b5b', '#ffb02e', '#ffe14a', '#4ad07f', '#3cc5f2', '#a593ff', '#ff8fd0', '#c99063'];
 const PAL = [['#151935', '검정'], ['#5c6178', '진회색'], ['#9aa0b4', '회색'], ['#d7dbe6', '연회색'], ['#ffffff', '하양'], ['#8b5a2b', '갈색'],
   ['#ff4b3a', '빨강'], ['#ff9a1f', '주황'], ['#ffd93a', '노랑'], ['#3ccf6e', '초록'], ['#2ab7ea', '하늘'], ['#2f55ff', '파랑'],
@@ -422,7 +420,7 @@ const RULES = {colors2: ['색 2개만', '정해진 색 2개로만 그립니다']
   tshape: ['도형 담당', '펜 없이 도형만, 색 세 개'], tdots: ['점 담당', '점만 찍기, 모든 색'], tfree: ['펜 담당', '자유롭게 그리기, 색 한 개'],
   mirror: ['거울 캔버스', '그리는 그림이 좌우로 뒤집혀 보입니다'], dots: ['점으로만', '선 대신 점만 찍을 수 있습니다'], one: ['한붓그리기', '펜을 떼지 않고 한 번에 그립니다']};
 const RULE_COLORS = ['#151935', '#ff4b3a', '#ff9a1f', '#ffd93a', '#3ccf6e', '#2ab7ea', '#2f55ff', '#8b5cf6', '#ff7ac6', '#8b5a2b'];
-const OPTS = [['blind', '블라인드', '내 그림이 안 보임'], ['roulette', '제약 룰렛', '그릴 때마다 랜덤 제약'], ['aug', '증강 선택', '판마다 능력 하나'], ['wobble', '흔들리는 캔버스', '그림판이 둥둥 떠다님'], ['teams', '몰래 팀전', '몰래 두 팀, 점수 합산']];
+const OPTS = [['blind', '블라인드', '내 그림이 안 보임'], ['roulette', '제약 룰렛', '그릴 때마다 랜덤 제약'], ['aug', '증강 선택', '판마다 능력 하나'], ['teams', '몰래 팀전', '몰래 두 팀, 점수 합산']];
 const AUGS = {time: ['여유 시계', '내가 그리는 단계마다 15초를 더 받습니다.'], hint: ['첫 글자 힌트', '맞히기 단계에서 원래 문장의 단어마다 첫 글자와 글자 수를 봅니다.'],
   double: ['정답 두 배', '맞히기에서 얻는 정답 점수가 두 배가 됩니다.'], vote2: ['두 표', '스파이 투표에서 내 표가 두 표로 셉니다.'],
   cloak: ['투명 망토', '투표에서 나에게 온 표 하나가 사라집니다.'], detect: ['탐정의 감', '투표 때 스파이가 아닌 사람 한 명을 알려 줍니다.'],
@@ -430,10 +428,11 @@ const AUGS = {time: ['여유 시계', '내가 그리는 단계마다 15초를 �
   sniff: ['냄새 추적', '지령 추리 때 한 사람의 지령 첫 글자를 알려 줍니다.'], ltime: ['여유 시계', '내가 그릴 때 20초를 더 받습니다.'],
   lhint: ['매의 눈', '맞힐 때 첫 글자 힌트를 처음부터 봅니다.'], lfast: ['번개 손', '가장 먼저 맞히면 2점을 더 얻습니다.'], ldouble: ['정답 두 배', '맞혀서 얻는 점수가 두 배가 됩니다.'],
   eagle: ['독수리 타법', '나를 제외한 모두가 1초에 한 글자씩만 입력할 수 있습니다.'], fog: ['안개', '나를 제외한 모두의 맞히기 화면에서 그림이 처음 10초 동안 흐리게 보입니다.'],
-  noundo: ['되돌리기 봉인', '나를 제외한 모두가 그릴 때 지우개·되돌리기·전부 지우기를 쓸 수 없습니다.'], scribble: ['나도 그릴래', '맞히는 동안 남의 그림 위에 빨간 낙서를 세 번 할 수 있습니다.']};
-const SABO = ['eagle', 'fog', 'noundo', 'scribble']; // 방해 증강: 다른 사람에게 걸림
-const AUG_POOL = {one: ['time', 'vote2', 'cloak', 'detect', 'eagle', 'fog', 'noundo'], all: ['time', 'hint', 'double', 'shield', 'mega', 'sniff', 'eagle', 'fog', 'noundo'],
-  stroke: ['time', 'hint', 'double', 'eagle', 'fog'], chain: ['time', 'hint', 'double', 'eagle', 'fog', 'noundo'], live: ['ltime', 'lhint', 'lfast', 'ldouble', 'eagle', 'noundo', 'scribble'], team: ['ltime', 'lhint', 'lfast', 'ldouble', 'eagle', 'scribble']};
+  noundo: ['되돌리기 봉인', '나를 제외한 모두가 그릴 때 지우개·되돌리기·전부 지우기를 쓸 수 없습니다.'], scribble: ['나도 그릴래', '맞히는 동안 남의 그림 위에 빨간 낙서를 세 번 할 수 있습니다.'],
+  jolt: ['톡톡 캔버스', '나를 제외한 모두의 그림판이 그리는 동안 가끔 톡 튀어 오릅니다.']};
+const SABO = ['eagle', 'fog', 'noundo', 'scribble', 'jolt']; // 방해 증강: 다른 사람에게 걸림
+const AUG_POOL = {one: ['time', 'vote2', 'cloak', 'detect', 'eagle', 'fog', 'noundo', 'jolt'], all: ['time', 'hint', 'double', 'shield', 'mega', 'sniff', 'eagle', 'fog', 'noundo', 'jolt'],
+  stroke: ['time', 'hint', 'double', 'eagle', 'fog', 'jolt'], chain: ['time', 'hint', 'double', 'eagle', 'fog', 'noundo', 'jolt'], live: ['ltime', 'lhint', 'lfast', 'ldouble', 'eagle', 'noundo', 'scribble', 'jolt'], team: ['ltime', 'lhint', 'lfast', 'ldouble', 'eagle', 'scribble', 'jolt']};
 const TEAM_ROLES = ['tshape', 'tdots', 'tfree'], TCOL = ['빨강팀', '파랑팀']; // 2인 팀 그리기 역할 / 몰래 팀전 이름
 const AUG_MS = 15000;
 const MODES = [['one', '스파이 1명', '투표로 찾기'], ['all', '전원 스파이', '지령 피하기·추리'], ['stroke', '한붓그리기', '한 획으로 그리기'], ['chain', '이어 그리기', '한 그림 같이 그리기'], ['live', '실시간 맞히기', '그리면서 바로 맞히기'], ['team', '2인 팀 그리기', '둘이 같이 그리고 개인전 맞히기']];
@@ -466,7 +465,7 @@ const filler = by => ({by, kind: 'text', v: H.mode === 'stroke' ? alts(pick(LIVE
 
 function hostInit(code) {
   let custom = []; try { custom = JSON.parse(localStorage.getItem('dp-words')) || []; } catch {}
-  H = {code, hostCid: S.cid, custom, seen: new Set(), players: [], phase: 'lobby', preset: 1, mode: 'one', opts: {blind: false, roulette: false, aug: false, wobble: false}, queue: [], match: null, likes: {}, rules: {}, lv: null, aug: {}, augOpts: {}, clues: {}, extra: {}, base: 0, order: [], spy: '', word: '', words: {}, guesses: {}, step: 0, deadline: 0, chains: [], subs: {}, rev: {c: 0, n: 1}, votes: {}, result: null, round: 0};
+  H = {code, hostCid: S.cid, custom, seen: new Set(), players: [], phase: 'lobby', preset: 1, mode: 'one', opts: {blind: false, roulette: false, aug: false}, queue: [], match: null, likes: {}, rules: {}, lv: null, aug: {}, augOpts: {}, clues: {}, extra: {}, base: 0, order: [], spy: '', word: '', words: {}, guesses: {}, step: 0, deadline: 0, chains: [], subs: {}, rev: {c: 0, n: 1}, votes: {}, result: null, round: 0};
   setInterval(hostTick, 400);
   setInterval(() => { // 응답 없는 손님은 15초 뒤 끊긴 걸로 처리
     const now = Date.now();
@@ -477,12 +476,12 @@ function hostInit(code) {
     }
   }, 4000);
 }
-function hostLeave(link) {
+function hostLeave(link, quit) {
   Net.links.delete(link); Net.seen.delete(link);
   if (!H) return;
   const p = H.players.find(q => q.link === link);
   if (!p || !p.online) return;
-  p.online = false; p.offAt = Date.now();
+  p.online = false; p.offAt = Date.now(); if (quit) p.left = true; // 직접 나간 사람은 명단에서 숨김 (튕긴 사람은 자리 유지)
   if (H.phase === 'lobby' && !p.score) H.players.splice(H.players.indexOf(p), 1);
   hostSync(); hostCheck();
 }
@@ -490,7 +489,7 @@ function hostRecv(link, m) {
   if (!H || !m || typeof m !== 'object') return;
   Net.seen.set(link, Date.now());
   if (m.t === 'hi') return hostHi(link, m);
-  if (m.t === 'leave') return hostLeave(link); // 손님이 나가기를 누름
+  if (m.t === 'leave') return hostLeave(link, true); // 손님이 나가기를 누름
   const p = H.players.find(q => q.link === link && q.online);
   if (!p) return;
   if (m.t === 'look') { p.look = fixLook(m.look); return hostSync(); }
@@ -527,7 +526,11 @@ function hostHi(link, m) {
     const base = name; for (let i = 2; H.players.some(q => q.name === name); i++) name = base + i;
     p = {cid: cid || rid(10), name, color: COLORS.find(c => !H.players.some(q => q.color === c)) || pick(COLORS), score: 0, online: false, link: ''};
     H.players.push(p);
-  } else if (p.online && p.link !== link) send(p.link, {t: 'bye', msg: '다른 창에서 같은 자리로 접속했습니다.'});
+  } else {
+    if (p.online && p.link !== link) send(p.link, {t: 'bye', msg: '다른 창에서 같은 자리로 접속했습니다.'});
+    if (name !== p.name) { const base = name; for (let i = 2; H.players.some(q => q !== p && q.name === name); i++) name = base + i; p.name = name; } // 닉네임을 바꿔 오면 새 이름으로
+    p.left = false;
+  }
   p.link = link; p.online = true; p.look = fixLook(m.look);
   if (H.mode === 'live' && H.lv && ['role', 'aug', ...LIVE_PH].includes(H.phase) && !H.order.includes(p.cid)) { // 실시간 맞히기는 늦게 와도 바로 끼움 (그리는 차례도 맨 뒤에 생김)
     H.order.push(p.cid); H.lv.row[p.cid] = {guess: 0, draw: 0, link: 0};
@@ -568,7 +571,7 @@ function hostStart() {
   const ps = H.players.filter(p => p.online);
   if (ps.length < MINP) return toast(`${MINP}명 이상 모여야 시작할 수 있습니다.`);
   if ((H.match ? H.queue.includes('team') : H.mode === 'team') && ps.length < 4) return toast('2인 팀 그리기는 4명 이상 모여야 할 수 있습니다.');
-  H.players = H.players.filter(p => p.online || p.score);
+  H.players = H.players.filter(p => p.online || (p.score && !p.left));
   if (H.phase === 'lobby' || !H.match || H.match.i >= H.match.list.length - 1) // 대기실에서 시작하거나 경기가 끝났으면 새 경기
     H.match = H.queue.length ? {list: [...H.queue], i: 0, base: Object.fromEntries(H.players.map(p => [p.cid, p.score]))} : null;
   else H.match.i++;
@@ -724,7 +727,7 @@ const matchN = (src, g) => { // 두 글자 이상은 포함 여부, '곰'·'닭'
   const n = norm(g), one = new Set(toks(g).map(w => bare(w, 1)));
   return new Set(toks(src).map(w => bare(w, 1)).filter((b, i, a) => b.length > 1 ? n.includes(bare(toks(src)[i])) : one.has(b))).size;
 };
-const isWord = (t, w) => { const f = stems(t)[0] || ''; return alts(w).some(a => { const n = norm(a); return f === n || (f.startsWith(n) && f.length - n.length <= 2); }); }; // 첫 단어만 보고, '유령인듯'처럼 두 글자까지 붙은 건 인정
+const isWord = (t, w) => { const r = toks(t).find(x => x.length >= 2) || '', fs = [r, bare(r)]; return alts(w).some(a => { const n = norm(a); return fs.some(f => f === n || (f.startsWith(n) && f.length - n.length <= 2)); }); }; // 첫 단어만 보고, '유령인듯'처럼 두 글자까지 붙은 건 인정
 function accScore(row) { // 정답·그림 점수 (전원 스파이·한붓그리기 공통)
   const N = H.order.length;
   for (const ch of H.chains) for (let s = 2; s < N; s += 2) { // 맞히기 칸: 두 칸 앞 문장이 그 그림의 원래 문장
@@ -789,15 +792,17 @@ function hostLiveTurn(i) {
   const L = H.lv, N = L.seq ? L.seq.length : H.order.length;
   while (i < N && !turnDr(i).some(c => hp(c)?.online)) i++;
   if (i >= N) return hostLiveEnd();
-  const drawers = turnDr(i), on = drawers.filter(c => hp(c)?.online);
+  const drawers = turnDr(i), on = drawers.filter(c => hp(c)?.online), times = L.seq ? L.seq.slice(0, i).filter(x => x === L.seq[i]).length : 0; // 팀이 몇 번째로 그리는지 (단어 고르는 사람을 번갈아)
   const pool = [...new Set([...H.custom, ...LIVE_WORDS])].filter(w => !L.used.has(w)), end = L.last.slice(-1);
   const link = end ? shuffle(pool.filter(w => alts(w)[0][0] === end))[0] : null; // 앞 정답의 끝 글자로 시작하는 단어가 있으면 후보에 하나 넣음
   const cw = shuffle(pool.filter(w => w !== link && H.custom.includes(w) && !H.seen.has(w)))[0]; // 안 나온 우리끼리 제시어가 있으면 후보에 하나
   const cands = [...new Set([link, cw, ...shuffle(pool.filter(w => !H.custom.includes(w) || !H.seen.has(w)))].filter(Boolean))].slice(0, 3);
-  Object.assign(L, {turn: i, drawer: on[0], drawers, roles: null, cands, link: link || '', prev: L.last, word: '', isLink: false, ops: [], npts: 0, guessed: {}, gain: {}, chat: [], cn: 0, hint: 0, gAt: {}, rule: null, scrib: []});
+  Object.assign(L, {turn: i, drawer: on[times % on.length], drawers, roles: null, cands, link: link || '', prev: L.last, word: '', isLink: false, ops: [], npts: 0, guessed: {}, gain: {}, chat: [], cn: 0, hint: 0, gAt: {}, rule: null, scrib: []});
   H.rules = {};
   if (H.opts.roulette && !L.seq) { const k = pick(Object.keys(RULES).filter(k => !TEAM_ROLES.includes(k))); L.rule = k === 'colors2' ? {k, colors: shuffle(RULE_COLORS).slice(0, 2)} : {k}; }
-  if (L.seq) { const rs = shuffle(TEAM_ROLES); L.roles = Object.fromEntries(drawers.map((c, k) => { const t = rs[k % 3]; return [c, {k: t, colors: t === 'tshape' ? shuffle(RULE_COLORS).slice(0, 3) : t === 'tfree' ? [pick(RULE_COLORS)] : null}]; })); } // 팀원마다 다른 도구
+  if (L.seq) { let rs; for (let n = 0; n < 20; n++) { rs = shuffle(TEAM_ROLES); if (drawers.every((c, k) => L.lastRole?.[c] !== rs[k % 3])) break; } // 지난 차례와 다른 역할이 되도록 섞음
+    L.lastRole = {...L.lastRole, ...Object.fromEntries(drawers.map((c, k) => [c, rs[k % 3]]))};
+    L.roles = Object.fromEntries(drawers.map((c, k) => { const t = rs[k % 3]; return [c, {k: t, colors: t === 'tshape' ? shuffle(RULE_COLORS).slice(0, 3) : t === 'tfree' ? [pick(RULE_COLORS)] : null}]; })); } // 팀원마다 다른 도구
   H.phase = 'pick'; H.deadline = Date.now() + LIVE_PICK;
   H.players.forEach(hostPrivate); hostSync();
 }
@@ -855,7 +860,7 @@ function mix(base) { // 우리끼리 제시어: 아직 안 나온 것 먼저, �
 }
 function hostLobby() {
   if (!H || H.phase !== 'result') return;
-  H.phase = 'lobby'; H.order = []; H.match = null; H.players = H.players.filter(p => p.online || p.score); hostSync();
+  H.phase = 'lobby'; H.order = []; H.match = null; H.players = H.players.filter(p => p.online || (p.score && !p.left)); hostSync();
 }
 function hostSync() {
   if (!H) return;
@@ -863,7 +868,7 @@ function hostSync() {
     hint: H.phase === 'live' && L.hint ? hintOf(L.word, L.hint) : '', scrib: L.scrib, chat: L.chat, cn: L.cn, guessed: L.guessed, word: H.phase === 'answer' ? alts(L.word)[0] : '', gain: H.phase === 'answer' ? L.gain : null,
     pts: Object.fromEntries(H.order.map(c => [c, L.row[c].guess + L.row[c].draw + L.row[c].link]))} : null;
   const m = {t: 'state', tm: H.tm, hidden: H.phase === 'result' ? H.hidden : null, queue: H.queue, match: H.match, cwN: H.custom.length, code: H.code, phase: H.phase, preset: H.preset, mode: H.mode, opts: H.opts, lv, likes, round: H.round, step: H.step, total: H.order.length, sab: H.phase === 'aug' ? null : Object.values(H.aug).reduce((n, a) => (SABO.includes(a) && (n[a] = (n[a] || 0) + 1), n), {}), remain: Math.max(0, (H.phase === 'step' ? H.base : H.deadline) - Date.now()), extra: H.phase === 'step' ? H.extra : null, host: H.hostCid, order: H.order, rev: H.rev,
-    players: H.players.map(p => ({cid: p.cid, name: p.name, color: p.color, look: p.look, online: !!p.online, score: p.score, done: !!H.subs[p.cid], voted: !!H.votes[p.cid], guessed: !!H.guesses[p.cid], augd: !!H.aug[p.cid]})),
+    players: H.players.filter(p => !p.left || (H.phase !== 'lobby' && H.order.includes(p.cid))).map(p => ({cid: p.cid, left: !!p.left, name: p.name, color: p.color, look: p.look, online: !!p.online, score: p.score, done: !!H.subs[p.cid], voted: !!H.votes[p.cid], guessed: !!H.guesses[p.cid], augd: !!H.aug[p.cid]})),
     result: H.phase === 'result' ? {...H.result, augs: Object.keys(H.aug).length ? H.aug : null} : null};
   for (const p of H.players) if (p.online) send(p.link, m);
 }
@@ -1246,7 +1251,7 @@ function buildLobby(st) {
 function updateLobby(st) {
   const on = st.players.filter(p => p.online).length;
   $('#cnt').textContent = `${on} / ${MAXP}`;
-  $('#plist').innerHTML = st.players.map(p => `<li class="${p.online ? '' : 'off'}">${face(p.cid, 40)}<b>${esc(p.name)}</b>${p.cid === st.host ? '<i>방장</i>' : ''}${p.cid === S.cid ? '<i class="me">나</i>' : ''}<span class="sc">${p.score}점</span></li>`).join('');
+  $('#plist').innerHTML = st.players.filter(p => !p.left).map(p => `<li class="${p.online ? '' : 'off'}">${face(p.cid, 40)}<b>${esc(p.name)}</b>${p.cid === st.host ? '<i>방장</i>' : ''}${p.cid === S.cid ? '<i class="me">나</i>' : ''}<span class="sc">${p.score}점</span></li>`).join('');
   $$('#seg button').forEach(b => b.classList.toggle('on', +b.dataset.p === st.preset));
   $$('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === st.mode));
   $$('#optSeg button').forEach(b => { const on = !!st.opts?.[b.dataset.o]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (st.host === S.cid && b.dataset.o === 'roulette') b.disabled = st.mode === 'stroke' || st.mode === 'team'; if (st.host === S.cid && b.dataset.o === 'teams') b.disabled = st.mode === 'team'; });
@@ -1353,7 +1358,7 @@ function padCfg(st, rule, base) { // 모드·제약에 맞는 도구판 설정
   else if (k === 'tfree') Object.assign(c, {tools: ['pen', 'eraser'], colors: rule.colors, noUndo: true});
   else if (k === 'mirror') c.mirror = true;
   c.notes = k && RULES[k] ? [RULES[k][1]] : [];
-  c.wobble = !!st.opts?.wobble;
+  c.wobble = sabHit(st, 'jolt'); if (c.wobble) c.notes.push('톡톡 캔버스: 그림판이 가끔 톡 튑니다');
   if (sabHit(st, 'noundo') && k !== 'one') { c.tools = c.tools.filter(t => t !== 'eraser'); c.noUndo = true; c.notes.push('되돌리기 봉인: 지우개·되돌리기를 쓸 수 없습니다'); }
   return c;
 }
@@ -1910,11 +1915,16 @@ document.addEventListener('input', e => {
 document.addEventListener('input', e => { // 독수리 타법: 기다렸다 몰아 쓰기 없이 늘 1초에 한 글자 (한글 조합 중 바뀌는 건 같은 글자로 봄)
   const el = e.target;
   if (el.dataset?.eagle === undefined) return;
-  const ok = el.ok || '', now = Date.now();
-  if (el.value.length <= ok.length || (el.value.length === ok.length + 1 && now - (el.at || 0) >= 1000)) { if (el.value.length > ok.length) el.at = now; el.ok = el.value; return; }
+  const ok = el.ok || '', now = Date.now(), w = v => v.replace(/[\u1100-\u11ff\u3131-\u318e\u00b7\u2025\u2027\u318d\u119e\u11a2\u02d0:.]/g, '').length, a = w(el.value), b = w(ok); // 천지인 'ㅎ·'처럼 조합 중인 낱자·점은 글자로 안 셈
+  if (a <= b || (a === b + 1 && now - (el.at || 0) >= 1000)) { if (a > b) el.at = now; el.ok = el.value; return; }
   el.value = ok;
   if (now - (S.eagleToast || 0) > 2000) { S.eagleToast = now; toast('독수리 타법: 1초에 한 글자씩만 입력됩니다'); }
 }, true);
+(function jolt() { setTimeout(() => { // 톡톡 캔버스: 2.5~7초마다 한 번 휙 튀었다 돌아옴
+  const k = innerWidth < 600 ? 0.45 : 1, d = () => Math.round((Math.random() < .5 ? -1 : 1) * (20 + Math.random() * 40) * k);
+  for (const el of $$('.padWrap.wobble')) { el.style.transform = `translate(${d()}px,${d()}px)`; setTimeout(() => { el.style.transform = ''; }, 140); }
+  jolt();
+}, 2500 + Math.random() * 4500); })();
 document.addEventListener('change', e => { if (e.target.id === 'sfxVol') sfx('pop'); }); // 효과음 크기를 바꾸면 들려 줌
 document.addEventListener('keydown', e => {
   if (e.isComposing || e.keyCode === 229) return; // 한글 조합 중 Enter는 무시
