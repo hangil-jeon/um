@@ -450,13 +450,14 @@ const kindOf = (s, mode, N) => s === 0 ? 'write' : mode === 'chain' ? (s === N -
 const RULES = {colors2: ['색 2개만', '정해진 색 2개로만 그립니다'], shapes: ['도형만', '펜 없이 도형과 채우기로만 그립니다'], max5: ['다섯 번까지', '펜·도형·채우기를 합쳐 다섯 번까지만 그립니다'],
   tshape: ['도형 담당', '펜 없이 도형만, 색 세 개'], tdots: ['점 담당', '점만 찍기, 모든 색'], tfree: ['펜 담당', '자유롭게 그리기, 색 한 개'],
   dots: ['점으로만', '선 대신 점만 찍을 수 있습니다'], one: ['한붓그리기', '펜을 떼지 않고 한 번에 그립니다']};
+const ROULETTE = ['colors2', 'shapes', 'max5', 'dots']; // 룰렛 후보 (팀 역할·한붓그리기 제외)
 const RULE_COLORS = ['#151935', '#ff4b3a', '#ff9a1f', '#ffd93a', '#3ccf6e', '#2ab7ea', '#2f55ff', '#8b5cf6', '#ff7ac6', '#8b5a2b'];
 const OPTS = [['blind', '블라인드', '내 그림이 안 보임'], ['roulette', '제약 룰렛', '그릴 때마다 랜덤 제약'], ['aug', '증강 선택', '판마다 능력 하나'], ['teams', '몰래 팀전', '몰래 두 팀, 점수 합산']];
 const AUGS = {time: ['여유 시계', '내가 그리는 단계마다 그리기 시간을 10% 더 받습니다. (60초면 6초)'], hint: ['첫 글자 힌트', '맞히기 단계에서 원래 문장의 단어마다 첫 글자와 글자 수를 봅니다.'],
   double: ['정답 두 배', '맞히기에서 얻는 정답 점수가 두 배가 됩니다.'], vote2: ['두 표', '스파이 투표에서 내 표가 두 표로 셉니다.'],
   cloak: ['투명 망토', '투표에서 나에게 온 표 하나가 사라집니다.'], detect: ['탐정의 감', '투표 때 스파이가 아닌 사람 한 명을 알려 줍니다.'],
   shield: ['함정 방패', '남의 지령을 써도 점수를 잃지 않습니다.'], mega: ['확성기', '남이 내 지령을 쓰면 앨범마다 3점을 얻습니다. (기본 2점)'],
-  sniff: ['냄새 추적', '지령 추리 때 한 사람의 지령 첫 글자를 알려 줍니다.'], ltime: ['여유 시계', '내가 그릴 때 그리기 시간을 10% 더 받습니다. (60초면 6초)'],
+  sniff: ['냄새 추적', '지령 추리 때 한 사람의 지령 첫 글자를 알려 줍니다.'], ltime: ['여유 시계', '내가 그릴 때 그리기 시간을 20% 더 받습니다. (60초면 12초)'],
   lhint: ['매의 눈', '맞힐 때 첫 글자 힌트를 처음부터 봅니다.'], lfast: ['번개 손', '가장 먼저 맞히면 2점을 더 얻습니다.'], ldouble: ['정답 두 배', '맞혀서 얻는 점수가 두 배가 됩니다.'],
   cpeek: ['한 번 더 보기', '따라 그리기를 시작할 때 원본을 3초 더 봅니다.'], cvote2: ['심사위원', '닮은꼴 투표에서 내 표가 두 표로 셉니다.'],
   eagle: ['독수리 타법', '나를 제외한 모두가 0.6초에 한 글자씩만 입력할 수 있습니다.'], fog: ['안개', '나를 제외한 모두의 맞히기 화면에서 그림이 처음 6초 동안 흐리게 보입니다.'],
@@ -468,11 +469,12 @@ const AUG_POOL = {one: ['time', 'vote2', 'cloak', 'detect', 'eagle', 'fog', 'nou
   stroke: ['time', 'hint', 'double', 'eagle', 'fog', 'jolt', 'flip', 'mono', 'thief'], chain: ['time', 'hint', 'double', 'eagle', 'fog', 'noundo', 'jolt', 'flip', 'mono', 'thief'],
   live: ['ltime', 'lhint', 'lfast', 'ldouble', 'eagle', 'noundo', 'scribble', 'jolt', 'flip', 'mono', 'thief'], team: ['ltime', 'lhint', 'lfast', 'ldouble', 'eagle', 'scribble', 'jolt', 'flip', 'thief'],
   copy: ['time', 'cpeek', 'cvote2', 'noundo', 'jolt', 'flip', 'mono', 'thief']};
-const sabCap = () => H.order.length >= 6 ? 2 : 1; // 한 판에 고를 수 있는 방해 증강 수 (사람이 많으면 겹쳐서 너무 빡세짐)
-function augDeal(c) { // 세 개 중 방해 증강은 많아야 하나
-  const pool = AUG_POOL[H.mode], good = shuffle(pool.filter(a => !SABO.includes(a))), bad = pool.filter(a => SABO.includes(a));
-  const o = good.slice(0, 2), full = Object.values(H.aug).filter(a => SABO.includes(a)).length >= sabCap();
-  o.push(!full && bad.length && Math.random() < .7 ? pick(bad) : good[2] || pick(bad));
+const sabCap = () => H.sabMax || (H.order.length >= 6 ? 2 : 1); // sabMax: 테스트에서 여러 방해를 한 번에 확인할 때만 씀 // 한 판에 고를 수 있는 방해 증강 수 (사람이 많으면 겹쳐서 너무 빡세짐)
+const augPool = () => AUG_POOL[H.mode].filter(a => a !== 'detect' || H.order.length >= 5); // 탐정의 감: 4명 이하면 스파이가 거의 확정돼서 뺌
+function augDeal(c) { // 세 개 중 방해 증강은 많아야 하나, 뜰 확률 40%
+  const pool = augPool(), good = shuffle(pool.filter(a => !SABO.includes(a))), bad = pool.filter(a => SABO.includes(a));
+  const o = good.slice(0, 2);
+  o.push(bad.length && Math.random() < .4 ? pick(bad) : good[2] || pick(bad));
   return shuffle(o);
 }
 const TEAM_ROLES = ['tshape', 'tdots', 'tfree'], TCOL = ['빨강팀', '파랑팀']; // 2인 팀 그리기 역할 / 몰래 팀전 이름
@@ -553,7 +555,7 @@ function hostRecv(link, m) {
   }
   if (m.t === 'sub') hostSub(p, m);
   else if (m.t === 'op') hostOps(p, m);
-  else if (m.t === 'aug') { const a = H.augOpts[p.cid]?.[m.i | 0]; if (H.phase === 'aug' && a && !H.aug[p.cid]) { H.aug[p.cid] = a; if (SABO.includes(a)) sabFull(); hostPrivate(p); hostSync(); hostCheck(); } }
+  else if (m.t === 'aug') { const a = H.augOpts[p.cid]?.[m.i | 0]; if (H.phase === 'aug' && a && !H.aug[p.cid]) { H.aug[p.cid] = a; hostPrivate(p); hostSync(); hostCheck(); } }
   else if (m.t === 'cpsub') hostCpSub(p, m);
   else if (m.t === 'cpvote') hostCpVote(p, m);
   else if (m.t === 'guess') hostGuess(p, m);
@@ -600,7 +602,7 @@ function hostPrivate(p) { // 그 사람에게만 가는 정보: 역할, 지금 �
   const all = H.mode === 'all';
   if (inGame) send(p.link, {t: 'role', round: H.round, mode: H.mode, spy: all || p.cid === H.spy, word: all ? alts(H.words[p.cid])[0] : p.cid === H.spy ? alts(H.word)[0] : ''});
   if (inGame && H.phase === 'step') send(p.link, hostTask(p));
-  if (inGame && H.augOpts[p.cid]) send(p.link, {t: 'aug', round: H.round, opts: H.augOpts[p.cid], pick: H.aug[p.cid] || ''});
+  if (inGame && H.augOpts[p.cid]) send(p.link, {t: 'aug', round: H.round, opts: H.augOpts[p.cid], pick: H.aug[p.cid] || '', lost: H.augLost?.[p.cid] || ''});
   if (inGame && H.hidden) send(p.link, {t: 'myteam', round: H.round, team: H.hidden[p.cid]});
   if (inGame && H.clues[p.cid]) send(p.link, {t: 'clue', round: H.round, text: H.clues[p.cid]});
   if (['reveal', 'vote', 'deduce', 'result'].includes(H.phase)) H.chains.forEach((entries, c) => send(p.link, {t: 'alb', round: H.round, c, entries}));
@@ -644,7 +646,7 @@ function hostStart() {
     for (const c of shuffle(H.order.filter(c => !(c in t)))) { const k = cnt[0] <= cnt[1] ? 0 : 1; t[c] = k; cnt[k]++; }
     H.hidden = t; if (H.match) H.match.teams = {...keep, ...t};
   }
-  H.aug = {}; H.augOpts = {}; H.clues = {}; H.extra = {}; H.likes = {}; H.dislikes = {}; H.disHit = []; H.stat = {}; H.scribUsed = {};
+  H.aug = {}; H.augLost = {}; H.augOpts = {}; H.clues = {}; H.extra = {}; H.likes = {}; H.dislikes = {}; H.disHit = []; H.stat = {}; H.scribUsed = {};
   const R = Math.min(H.order.length, 4); // 따라 그리기: 원본은 많아야 네 명이 돌아가며 그림 (판이 너무 길어지지 않게)
   H.cp = H.mode === 'copy' ? {n: R, artists: H.order.slice(0, R), used: new Set(), hist: [], row: Object.fromEntries(H.order.map(c => [c, {sim: 0, top: 0, orig: 0}]))} : null;
   H.lv = LVM() ? {turn: -1, seq: H.tm ? [...H.tm.keys(), ...H.tm.keys()] : null, last: '', used: new Set(), turns: [], rep: [], row: Object.fromEntries(H.order.map(c => [c, {guess: 0, draw: 0, link: 0}]))} : null;
@@ -661,20 +663,11 @@ function hostAugStart() { // 증강: 각자 세 개 중 하나를 고름
 }
 function hostAugEnd() {
   if (H.phase !== 'aug') return;
-  for (const c of H.order) if (!H.aug[c]) { // 안 고른 사람은 랜덤 (방해 증강 한도는 지킴)
-    const ok = H.augOpts[c].filter(a => !SABO.includes(a) || Object.values(H.aug).filter(x => SABO.includes(x)).length < sabCap());
-    H.aug[c] = pick(ok.length ? ok : H.augOpts[c]);
-  }
+  for (const c of H.order) if (!H.aug[c]) H.aug[c] = pick(H.augOpts[c]); // 안 고른 사람은 랜덤
+  H.augLost = {}; // 방해 증강이 한도보다 많이 골라지면 추첨 (누가 먼저 눌렀는지는 상관없음)
+  const sab = shuffle(H.order.filter(c => SABO.includes(H.aug[c])));
+  for (const c of sab.slice(sabCap())) { const alt = H.augOpts[c].filter(a => !SABO.includes(a)); H.augLost[c] = H.aug[c]; H.aug[c] = pick(alt.length ? alt : augPool().filter(a => !SABO.includes(a))); }
   H.players.forEach(hostPrivate); hostGo();
-}
-function sabFull() { // 방해 증강 한도가 차면 아직 안 고른 사람의 방해 증강을 다른 걸로 바꿔 줌
-  if (Object.values(H.aug).filter(a => SABO.includes(a)).length < sabCap()) return;
-  for (const c of H.order) {
-    const o = H.augOpts[c]; if (H.aug[c] || !o?.some(a => SABO.includes(a))) continue;
-    const rest = shuffle(AUG_POOL[H.mode].filter(a => !SABO.includes(a) && !o.includes(a)));
-    H.augOpts[c] = o.map(a => SABO.includes(a) ? rest.shift() || a : a);
-    const q = hp(c); if (q) hostPrivate(q);
-  }
 }
 const bump = (c, k, n = 1) => { if (!H.stat || !c) return; const x = H.stat[c] ||= {}; x[k] = (x[k] || 0) + n; }; // 칭호용 통계
 const thief = c => H.order.some(o => o !== c && H.aug[o] === 'thief'); // 시간 도둑에 걸렸는지
@@ -709,7 +702,7 @@ function hostBeginStep(s) {
   if (kind === 'draw') for (const c of H.order) { const x = (H.aug[c] === 'time' ? pct(PT(H).d) : 0) - (thief(c) ? pct(PT(H).d) : 0); if (x) H.extra[c] = x; if (x > 0) H.deadline = Math.max(H.deadline, H.base + x); }
   H.rules = {};
   if (kind === 'draw' && H.opts.roulette && H.mode !== 'stroke') for (const c of H.order) {
-    const k = pick(Object.keys(RULES)), cs = shuffle(RULE_COLORS);
+    const k = pick(ROULETTE), cs = shuffle(RULE_COLORS);
     H.rules[c] = k === 'colors2' ? {k, colors: cs.slice(0, 2)} : {k};
   }
   for (const p of H.players) if (p.online && H.order.includes(p.cid)) send(p.link, hostTask(p));
@@ -904,7 +897,7 @@ function hostLiveTurn(i) {
   const cands = [...new Set([link, cw, ...shuffle(pool.filter(w => !H.custom.includes(w) || !H.seen.has(w)))].filter(Boolean))].slice(0, 3);
   Object.assign(L, {turn: i, drawer: on[times % on.length], drawers, roles: null, cands, link: link || '', prev: L.last, word: '', isLink: false, ops: [], npts: 0, guessed: {}, gain: {}, dg: {}, easy: false, chat: [], cn: 0, hint: 0, gAt: {}, rule: null, scrib: []});
   H.rules = {};
-  if (H.opts.roulette && !L.seq) { const k = pick(Object.keys(RULES).filter(k => !TEAM_ROLES.includes(k))); L.rule = k === 'colors2' ? {k, colors: shuffle(RULE_COLORS).slice(0, 2)} : {k}; }
+  if (H.opts.roulette && !L.seq) { const k = pick(ROULETTE); L.rule = k === 'colors2' ? {k, colors: shuffle(RULE_COLORS).slice(0, 2)} : {k}; }
   if (L.seq) { let rs; for (let n = 0; n < 20; n++) { rs = shuffle(TEAM_ROLES); if (drawers.every((c, k) => L.lastRole?.[c] !== rs[k % 3])) break; } // 지난 차례와 다른 역할이 되도록 섞음
     L.lastRole = {...L.lastRole, ...Object.fromEntries(drawers.map((c, k) => [c, rs[k % 3]]))};
     L.roles = Object.fromEntries(drawers.map((c, k) => { const t = rs[k % 3]; return [c, {k: t, colors: t === 'tshape' ? shuffle(RULE_COLORS).slice(0, 3) : t === 'tfree' ? [pick(RULE_COLORS)] : null}]; })); } // 팀원마다 다른 도구
@@ -914,7 +907,7 @@ function hostLiveTurn(i) {
 function hostLivePick(i) {
   const L = H.lv; if (H.phase !== 'pick') return;
   L.word = L.cands[i] || pick(L.cands); L.isLink = L.word === L.link; L.used.add(L.word); H.seen.add(L.word);
-  H.phase = 'live'; L.start = Date.now(); H.deadline = L.start + PT(H).d * 1000 + (L.drawers.some(c => H.aug[c] === 'ltime') ? pct(PT(H).d) : 0) - (L.drawers.some(thief) ? pct(PT(H).d) : 0);
+  H.phase = 'live'; L.start = Date.now(); H.deadline = L.start + PT(H).d * 1000 + (L.drawers.some(c => H.aug[c] === 'ltime') ? pct(PT(H).d) * 2 : 0) - (L.drawers.some(thief) ? pct(PT(H).d) : 0);
   H.players.forEach(hostPrivate); hostSync();
 }
 function hostOps(p, m) { // 그리는 사람의 획을 모두에게 전달하고, 늦게 들어온 사람을 위해 기록
@@ -1260,7 +1253,7 @@ function clientRecv(m) {
     case 'role': S.role = m; break;
     case 'task': S.task = m; break;
     case 'cands': S.cands = m; break;
-    case 'aug': S.aug = m; break;
+    case 'aug': if (m.lost && S.aug?.lost !== m.lost) toast(`방해 증강 추첨에서 떨어져 ${AUGS[m.pick]?.[0] || '다른 증강'}(으)로 바뀌었습니다`); S.aug = m; break;
     case 'clue': S.clue = m; break;
     case 'lhint': S.lhint = m; break;
     case 'rep': S.rep = m; break;
@@ -1523,7 +1516,7 @@ function updateAug(st) {
     $('#augs').innerHTML = !a ? '<p class="mut">증강을 받는 중입니다…</p>' : a.opts.map((x, i) => `<button type="button" class="augBtn${a.pick === x ? ' on' : ''}${SABO.includes(x) ? ' sabo' : ''}" data-act="aug" data-i="${i}"${a.pick ? ' disabled' : ''}><b>${AUGS[x][0]}</b><small>${AUGS[x][1]}</small></button>`).join('');
   }
   const n = st.order.filter(c => pl(c)?.augd).length;
-  $('#augInfo').textContent = a?.pick ? `선택 완료: ${AUGS[a.pick][0]} · 다른 요원을 기다리는 중입니다 (${n}/${st.total})` : `${AUG_MS / 1000}초 안에 고르지 않으면 랜덤으로 정해집니다 (${n}/${st.total})`;
+  $('#augInfo').textContent = a?.pick ? `선택 완료: ${AUGS[a.pick][0]} · 다른 요원을 기다리는 중입니다 (${n}/${st.total})` : `${AUG_MS / 1000}초 안에 고르지 않으면 랜덤으로 정해집니다. 방해 증강은 한 판에 ${st.total >= 6 ? 2 : 1}개까지라, 더 많이 골라지면 추첨합니다 (${n}/${st.total})`;
 }
 function buildWatch() {
   stage.innerHTML = '<section class="center-screen"><div class="paper roleCard"><div class="stamp blue">관전</div><p class="big">게임이 진행 중입니다</p><p class="mut">이번 판이 끝나면 다음 판부터 함께할 수 있습니다.</p><div id="strip" class="strip inpaper"></div></div></section>';
@@ -1736,7 +1729,7 @@ function makePad(cv, cfg = {tools: TOOLS.map(t => t[0])}) {
   const init = () => { base0 = full(); snap(); padUI(); };
   if (cfg.flip && !cfg.view) { // 물구나무: 그리는 동안 딱 두 번 뒤집힘 (뒤집기 → 원래대로)
     let n = 0; const go = () => { if (!cv.isConnected) return; cv.classList.toggle('upside'); if (++n < 2) setTimeout(go, 9000 + Math.random() * 8000); };
-    setTimeout(go, 5000 + Math.random() * 7000);
+    setTimeout(go, 3000 + Math.random() * 3000);
   }
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, Ht);
   if (cfg.base) { const im = new Image(); im.onload = () => { ctx.save(); if (cfg.mirror) { ctx.translate(W, 0); ctx.scale(-1, 1); } ctx.drawImage(im, 0, 0, W, Ht); ctx.restore(); p.ready = true; init(); }; im.onerror = () => { p.ready = true; init(); }; im.src = cfg.base; }
